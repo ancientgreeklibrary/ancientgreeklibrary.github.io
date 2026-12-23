@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://ancientgreeklibrary.github.io/sitemap-hub.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/classical/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/imperial/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/late-antique/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/patristics-early/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/patristics-late/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/byzantine/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/bible/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/papyri/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://ancientgreeklibrary.github.io/inscriptions/sitemap.xml</loc></sitemap>
+</sitemapindex>
