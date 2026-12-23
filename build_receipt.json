@@ -1,12 +1,12 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "5d1c59d",
+  "generator_git_rev": "bbb1b3b",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-23T12:38:58Z",
+  "generated_at_utc": "2026-12-23T17:37:33Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -1095,7 +1095,7 @@
         }
       ]
     },
-    "author_anchors_count": 1779,
+    "author_anchors_count": 1774,
     "author_anchor_collisions_resolved": 189
   },
   "licenses": {
@@ -1177,11 +1177,11 @@
   ],
   "commentators_pages": 48,
   "category_pages": 108,
-  "search_index_entries": 6434,
+  "search_index_entries": 6429,
   "html_pages": 52991,
   "total_files": 53264,
-  "total_bytes": 2183979859,
-  "total_mib": 2082.81,
+  "total_bytes": 2184045622,
+  "total_mib": 2082.87,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -1190,15 +1190,15 @@
   "org_shards": {
     "hub": {
       "files": 170,
-      "bytes": 9294610,
+      "bytes": 9294725,
       "mib": 8.86,
       "largest_file": "works/index.html",
-      "largest_file_kib": 2124.7,
+      "largest_file_kib": 2125.6,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
       "files": 9860,
-      "bytes": 392050564,
+      "bytes": 392052250,
       "mib": 373.89,
       "largest_file": "classical/dclp-varia-1/part-2.html",
       "largest_file_kib": 1776.6,
@@ -1206,8 +1206,8 @@
     },
     "imperial": {
       "files": 12175,
-      "bytes": 450817733,
-      "mib": 429.93,
+      "bytes": 450878350,
+      "mib": 429.99,
       "largest_file": "imperial/tlg0732-tlg005/part-2.html",
       "largest_file_kib": 1424.9,
       "within_github_pages_1gb_limit": true
@@ -1238,7 +1238,7 @@
     },
     "byzantine": {
       "files": 6135,
-      "bytes": 271441061,
+      "bytes": 271444406,
       "mib": 258.87,
       "largest_file": "byzantine/tlg4040-tlg001/part-1.html",
       "largest_file_kib": 2717.4,
@@ -1283,5 +1283,18 @@
     "appended_material_separated": 2,
     "repeated_english_blocks_replaced_with_links": 93,
     "shared_english_groups": 81
+  },
+  "author_review": {
+    "method": "Reviewed the OCR attributions against printed sources. Regenerated the catalogue and preserved all reading URLs and original passage text.",
+    "base_generator_git_rev": "5d1c59d",
+    "base_manifest_sha256": "28e2f9fdb13d79aebd199935b09843fe24f866387b01b24f42d67ecb6f0ff283",
+    "editions_reviewed": 7,
+    "related_editions": 4,
+    "corrected_identifier": "tlg9023.tlg001",
+    "mixed_extracts": 3,
+    "alternate_extracts": 2,
+    "testimony": 1,
+    "unresolved_bare_author_codes": 0,
+    "taxonomy_sha256": "c73336b1f316ea8b3ba77d01f9a58a9246bfeb24047bd815abc55ed44485fd5f"
   }
 }
