@@ -1,12 +1,12 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "0c9e4c3",
+  "generator_git_rev": "5d1c59d",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-23T12:11:46Z",
+  "generated_at_utc": "2026-12-23T12:38:58Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -25,22 +25,22 @@
   "works_count": 4431,
   "all_literary_and_biblical_editions": 4431,
   "html_editions": 4431,
-  "html_human_only": 1183,
+  "html_human_only": 1181,
   "html_ai_only": 36,
   "html_both": 66,
-  "html_neither": 3146,
-  "translated_works_count": 1285,
+  "html_neither": 3148,
+  "translated_works_count": 1283,
   "compressed_greek_only_editions": 0,
-  "greek_only_editions": 3146,
-  "greek_only_works_count": 3146,
+  "greek_only_editions": 3148,
+  "greek_only_works_count": 3148,
   "same_passage_overlap_works": 66,
   "same_passage_overlap_blocks": 16998,
   "both_semantics_note": "html_both counts editions where both human and AI translations appear somewhere in the work; same_passage_overlap_works and same_passage_overlap_blocks count overlap on identical references.",
   "sections_count": 47962,
-  "passages_rendered": 2058129,
-  "human_passages_rendered": 151319,
+  "passages_rendered": 2058122,
+  "human_passages_rendered": 151223,
   "ai_passages_rendered": 62300,
-  "greek_only_passages": 1532094,
+  "greek_only_passages": 1532093,
   "papyri": {
     "total": 7945,
     "hgv": 5071,
@@ -1095,7 +1095,7 @@
         }
       ]
     },
-    "author_anchors_count": 1785,
+    "author_anchors_count": 1779,
     "author_anchor_collisions_resolved": 189
   },
   "licenses": {
@@ -1161,15 +1161,27 @@
       "work_id": "tlg0557.tlg003",
       "reason": "no_matching_references",
       "detail": "Availability index listed a candidate translation, but zero blocks matched rendered Greek references."
+    },
+    {
+      "edition_key": "church-fathers-early:ogc001570",
+      "work_id": "tlg2022.tlg040",
+      "reason": "wrong_oration",
+      "detail": "The supplied text is Gregory’s Oration 31. The Greek here is Oration 32."
+    },
+    {
+      "edition_key": "classical-greek:ogc002701",
+      "work_id": "tlg0064.tlg001",
+      "reason": "front_matter_only",
+      "detail": "The Schoff record contains title pages and copyright notices only."
     }
   ],
   "commentators_pages": 48,
   "category_pages": 108,
-  "search_index_entries": 6440,
+  "search_index_entries": 6434,
   "html_pages": 52991,
   "total_files": 53264,
-  "total_bytes": 2185114139,
-  "total_mib": 2083.89,
+  "total_bytes": 2183979859,
+  "total_mib": 2082.81,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -1178,63 +1190,63 @@
   "org_shards": {
     "hub": {
       "files": 170,
-      "bytes": 9759014,
-      "mib": 9.31,
+      "bytes": 9294610,
+      "mib": 8.86,
       "largest_file": "works/index.html",
-      "largest_file_kib": 2120.5,
+      "largest_file_kib": 2124.7,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
       "files": 9860,
-      "bytes": 392448922,
-      "mib": 374.27,
+      "bytes": 392050564,
+      "mib": 373.89,
       "largest_file": "classical/dclp-varia-1/part-2.html",
       "largest_file_kib": 1776.6,
       "within_github_pages_1gb_limit": true
     },
     "imperial": {
       "files": 12175,
-      "bytes": 450775118,
-      "mib": 429.89,
+      "bytes": 450817733,
+      "mib": 429.93,
       "largest_file": "imperial/tlg0732-tlg005/part-2.html",
       "largest_file_kib": 1424.9,
       "within_github_pages_1gb_limit": true
     },
     "late-antique": {
       "files": 8792,
-      "bytes": 327788147,
-      "mib": 312.6,
+      "bytes": 327569312,
+      "mib": 312.39,
       "largest_file": "late-antique/tlg4036-tlg001/book-2.html",
       "largest_file_kib": 1122.2,
       "within_github_pages_1gb_limit": true
     },
     "patristics-early": {
       "files": 5223,
-      "bytes": 177547720,
-      "mib": 169.32,
+      "bytes": 177499495,
+      "mib": 169.28,
       "largest_file": "patristics-early/tlg2040-tlg004/part-3.html",
       "largest_file_kib": 1301.3,
       "within_github_pages_1gb_limit": true
     },
     "patristics-late": {
       "files": 8831,
-      "bytes": 379074989,
-      "mib": 361.51,
+      "bytes": 379012096,
+      "mib": 361.45,
       "largest_file": "patristics-late/tlg4090-tlg108/part-1.html",
       "largest_file_kib": 1579.1,
       "within_github_pages_1gb_limit": true
     },
     "byzantine": {
       "files": 6135,
-      "bytes": 271429650,
-      "mib": 258.86,
+      "bytes": 271441061,
+      "mib": 258.87,
       "largest_file": "byzantine/tlg4040-tlg001/part-1.html",
       "largest_file_kib": 2717.4,
       "within_github_pages_1gb_limit": true
     },
     "bible": {
       "files": 1636,
-      "bytes": 116568448,
+      "bytes": 116568716,
       "mib": 111.17,
       "largest_file": "bible/pseudepigrapha/sibor.html",
       "largest_file_kib": 4549.3,
@@ -1250,11 +1262,26 @@
     },
     "inscriptions": {
       "files": 327,
-      "bytes": 29940708,
-      "mib": 28.55,
+      "bytes": 29944849,
+      "mib": 28.56,
       "largest_file": "inscriptions/ins-ig-i3/part-1.html",
       "largest_file_kib": 821.8,
       "within_github_pages_1gb_limit": true
     }
+  },
+  "editorial_update": {
+    "method": "Corrected the verified HTML snapshot and regenerated its directories and search index. The input database digests describe the original build.",
+    "base_generator_git_rev": "0c9e4c3",
+    "base_manifest_sha256": "f6b146269b1e9088a6b67864d9c2bb9468549649f5e4161bb69e7169f0343091",
+    "catalog_labels_corrected": 134,
+    "unsupported_default_genre_tags_removed": 2108,
+    "period_conflicts_aligned_to_displayed_dates": 310,
+    "parallel_catalog_records_linked": 7,
+    "identical_dclp_rows_consolidated": 4,
+    "editorial_rows_moved_to_notes": 3,
+    "incorrect_english_blocks_withheld": 2,
+    "appended_material_separated": 2,
+    "repeated_english_blocks_replaced_with_links": 93,
+    "shared_english_groups": 81
   }
 }
