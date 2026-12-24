@@ -1,12 +1,12 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "2fca069c51f20294ce60eea54e8187d63ad6cdb2",
+  "generator_git_rev": "8f726a6d3017dfb1a5040f32343f5f2038dbe7bd",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-24T15:51:57Z",
+  "generated_at_utc": "2026-12-24T16:01:42Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -648,8 +648,8 @@
   "search_index_entries": 6516,
   "html_pages": 53135,
   "total_files": 53408,
-  "total_bytes": 2191839069,
-  "total_mib": 2090.3,
+  "total_bytes": 2191848042,
+  "total_mib": 2090.31,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -682,8 +682,8 @@
     },
     "late-antique": {
       "files": 8796,
-      "bytes": 327890064,
-      "mib": 312.7,
+      "bytes": 327899037,
+      "mib": 312.71,
       "largest_file": "late-antique/tlg4036-tlg001/book-2.html",
       "largest_file_kib": 1122.2,
       "within_github_pages_1gb_limit": true
