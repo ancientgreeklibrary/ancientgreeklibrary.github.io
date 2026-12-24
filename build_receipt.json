@@ -1,12 +1,12 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "7b25a931b6a506d9de8176580a8d0dc1bc63af43",
+  "generator_git_rev": "2fca069c51f20294ce60eea54e8187d63ad6cdb2",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-24T14:47:58Z",
+  "generated_at_utc": "2026-12-24T15:51:57Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -14,8 +14,8 @@
       "bytes": 159387648
     },
     "taxonomy_db": {
-      "sha256": "6d696bb7e6ba86b4d40db534f846a49e799885340e4f303db1218522ec1f5ce1",
-      "bytes": 4890624
+      "sha256": "42491dacf15a26db31cf8a153c56c7156cd4c1562441a28a060f445aa50b4f38",
+      "bytes": 4911104
     },
     "ai_translations_db": {
       "sha256": "32b6faeae513f70f1fc3905a8cfc0807cb564c43b650d0913ee6c302be20e6a1",
@@ -26,29 +26,29 @@
       "bytes": 226836480
     },
     "human_translations_db": {
-      "sha256": "8da65d92d7c3ea1073c3e284ed347aa14be1456a6648b3b8c5072ad586600b47",
-      "bytes": 100032512
+      "sha256": "6586b04405f429c50ac1f38c3bd22afbb0ca92fc072749c499b563a5526fdf1c",
+      "bytes": 100610048
     }
   },
   "works_count": 4472,
   "all_literary_and_biblical_editions": 4472,
   "html_editions": 4472,
-  "html_human_only": 1201,
+  "html_human_only": 1205,
   "html_ai_only": 36,
   "html_both": 66,
-  "html_neither": 3169,
-  "translated_works_count": 1303,
+  "html_neither": 3165,
+  "translated_works_count": 1307,
   "compressed_greek_only_editions": 0,
-  "greek_only_editions": 3169,
-  "greek_only_works_count": 3169,
+  "greek_only_editions": 3165,
+  "greek_only_works_count": 3165,
   "same_passage_overlap_works": 66,
   "same_passage_overlap_blocks": 16997,
   "both_semantics_note": "html_both counts editions where both human and AI translations appear somewhere in the work; same_passage_overlap_works and same_passage_overlap_blocks count overlap on identical references.",
   "sections_count": 48028,
   "passages_rendered": 2059952,
-  "human_passages_rendered": 151350,
+  "human_passages_rendered": 152012,
   "ai_passages_rendered": 62300,
-  "greek_only_passages": 1533552,
+  "greek_only_passages": 1529705,
   "papyri": {
     "total": 8168,
     "hgv": 5314,
@@ -69,12 +69,12 @@
     "_non_matching_records": []
   },
   "verification_states": {
-    "verified_match": 65252,
-    "edition_differs": 48,
+    "verified_match": 65300,
+    "edition_differs": 0,
     "not_checked": 0,
     "works": {
-      "verified_match": 62252,
-      "edition_differs": 48,
+      "verified_match": 62300,
+      "edition_differs": 0,
       "not_checked": 0
     },
     "papyri": {
@@ -82,536 +82,7 @@
       "edition_differs": 0,
       "not_checked": 0
     },
-    "non_matching_records": [
-      {
-        "edition_key": "classical-greek:ogc001278",
-        "work_id": "tlg0006.tlg035",
-        "document": "ogc001278",
-        "ref_start": "212",
-        "ref_end": "241",
-        "expected_sha256": "e341ac5926a79871d25f4552a5cc741b9bdd8a27d5bb023630b644cc220d3d5d",
-        "observed_sha256": "2c8aec26aebc194ea0cbd953f567e7bc393ee714c082edbcfe97132722bedab1",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001279",
-        "work_id": "tlg0006.tlg036",
-        "document": "ogc001279",
-        "ref_start": "2.865",
-        "ref_end": "2.993",
-        "expected_sha256": "9d7044d4239815a04c2f6728e523e7c8a6bf508faef64a9c593910815d3d2850",
-        "observed_sha256": "5c933317b5977c31771d86efc349837f249fbeeaa8d1d4ce94060152733a7b60",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001279",
-        "work_id": "tlg0006.tlg036",
-        "document": "ogc001279",
-        "ref_start": "2.1001",
-        "ref_end": "2.1273",
-        "expected_sha256": "cac5c7080e8051dec82832079a9ee465d9386f865906bec5f85bba6eebbf7848",
-        "observed_sha256": "6c57d6e6ee35cf96a65570d33b91ef03731a7b979de6d9a32c77f7049c2fb2b1",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001279",
-        "work_id": "tlg0006.tlg036",
-        "document": "ogc001279",
-        "ref_start": "1270a",
-        "ref_end": "1295",
-        "expected_sha256": "5805c2671770b1f4fd98f65defd72ba630e2afc3167aca59e001d8c2ac49bbaf",
-        "observed_sha256": "e36482dda7c308b7976b9d5a4bfd46525452adc6e7dc94b3a3b0f28bec08be6b",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001280",
-        "work_id": "tlg0006.tlg037",
-        "document": "ogc001280",
-        "ref_start": "352",
-        "ref_end": "374",
-        "expected_sha256": "2cfb3b67bb3d53f9bf1c84e15c73246bb4af327cad3a9d1e62c10a2656830720",
-        "observed_sha256": "fb71abed6e449c4759b28481a4ab6717cc87d26760397dafc970c6f05548f481",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001280",
-        "work_id": "tlg0006.tlg037",
-        "document": "ogc001280",
-        "ref_start": "607",
-        "ref_end": "630",
-        "expected_sha256": "18ab1190145efe6284622e5bd498194af815bc87f79cf6fe4ac00728cb61165f",
-        "observed_sha256": "42e66c49be91c90effbc386215bfdc851c8613f96268936221e90c4112ccea95",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001281",
-        "work_id": "tlg0006.tlg038",
-        "document": "ogc001281",
-        "ref_start": "2.160",
-        "ref_end": "2.548",
-        "expected_sha256": "42b25e8428fcdb821391d2017cf1cf81ec8f974088561caa043767404931ecaf",
-        "observed_sha256": "7422641296098e8000a24a06e795851c7a7798fedaae2913ced3e19fbd581077",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001281",
-        "work_id": "tlg0006.tlg038",
-        "document": "ogc001281",
-        "ref_start": "1.543",
-        "ref_end": "1.669a",
-        "expected_sha256": "02f0a658792fbe3f3cccc2ff02f5569739d36886817dd84489cf4b8d3791ef89",
-        "observed_sha256": "6ba7088275f96fe043500e7eb99e51544cfdb22d9502b2cd673e94f6df659fe8",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001281",
-        "work_id": "tlg0006.tlg038",
-        "document": "ogc001281",
-        "ref_start": "1.751",
-        "ref_end": "1.820",
-        "expected_sha256": "c6ba0cd059100ebb4fc687c1984a6468081a793553bb69731e1e552e082ae460",
-        "observed_sha256": "13adb68293f700af9399acd24280e88032060a14aa8a587e3184a04ff84ac01a",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001281",
-        "work_id": "tlg0006.tlg038",
-        "document": "ogc001281",
-        "ref_start": "816",
-        "ref_end": "852",
-        "expected_sha256": "a55a744f85660a1300458b7dbfbd7da9e7cb2c3132030e35f0e064594200071f",
-        "observed_sha256": "38f8ddb72c07bb64511184ec9fc840e6629c56376c422ed20c1a4cc97ed778c9",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001282",
-        "work_id": "tlg0006.tlg039",
-        "document": "ogc001282",
-        "ref_start": "1.832",
-        "ref_end": "1.1012",
-        "expected_sha256": "98b2811b82d6c0e7a144502de779f06b7e3c5fd5ff4338de74559133bb97d7f6",
-        "observed_sha256": "fd15351b2e2b4d0b0431949327655e9d69832b43c0eba12528c588aeeaee05b6",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001282",
-        "work_id": "tlg0006.tlg039",
-        "document": "ogc001282",
-        "ref_start": "2.840",
-        "ref_end": "2.1031",
-        "expected_sha256": "0f8662e60eb0ade8990097fffd601c225a0f524dfd32cc50d7d1363a31e91f20",
-        "observed_sha256": "4b42ee7457c662e08dab39e59b55c1cb44063591f89e8168801f49316ab6c23c",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001283",
-        "work_id": "tlg0006.tlg040",
-        "document": "ogc001283",
-        "ref_start": "443",
-        "ref_end": "485",
-        "expected_sha256": "2e4a70684cae30b565c42ef2c9962c6e48b486d284dfc9757fd36f93c173910d",
-        "observed_sha256": "f1c9a6461cc210a4b0939ff6e0d158758e0d500b3d5e7fd0163fe540556a4f52",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001284",
-        "work_id": "tlg0006.tlg041",
-        "document": "ogc001284",
-        "ref_start": "1.53",
-        "ref_end": "1.368",
-        "expected_sha256": "430c6bb44b65191622f5f500c388b8abeb2bd377d9997846f8374a7a9cd0303a",
-        "observed_sha256": "1cd24ca0aeac648b5a643c5a882636df0272ea27a8f01d0cf130886dae7c558b",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001284",
-        "work_id": "tlg0006.tlg041",
-        "document": "ogc001284",
-        "ref_start": "2.70",
-        "ref_end": "2.374",
-        "expected_sha256": "6b41e6d7c1e21b39bd1aa1ffb7c73fabd7e13d1dca32aae1462c74531fa0aeb9",
-        "observed_sha256": "c48f7f20355e4e1d90c56a524c494b4811c8f9be9dfd871e4884449c23b6ea01",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001284",
-        "work_id": "tlg0006.tlg041",
-        "document": "ogc001284",
-        "ref_start": "364",
-        "ref_end": "382",
-        "expected_sha256": "f9fb47c2e8b48973099ae024f7ed1db48e9414cb484d3810f7eabde4838c71fb",
-        "observed_sha256": "104026773bb2cf60a0d275778818ed4b9075496f6f76d93fa6ce34ea7e0a1f91",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001284",
-        "work_id": "tlg0006.tlg041",
-        "document": "ogc001284",
-        "ref_start": "1.372a",
-        "ref_end": "1.600",
-        "expected_sha256": "760b3d4036577cf78bbb57391f0f2f2ab8037e44dd2172997340b219db3eab53",
-        "observed_sha256": "1b6744fd7eaee4dd814796a95a16ca997837fcaee632f8f68ed86ff7faabed29",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001284",
-        "work_id": "tlg0006.tlg041",
-        "document": "ogc001284",
-        "ref_start": "777",
-        "ref_end": "797",
-        "expected_sha256": "a71b6bd52f191f9d4c5e007563574fa643e52d4e09d7cdae251fcb9d4d1ca46e",
-        "observed_sha256": "1f1b4ca481a84eeedb683cee67d946da70227e155c58873f0ab064450a5c0bc4",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001285",
-        "work_id": "tlg0006.tlg043",
-        "document": "ogc001285",
-        "ref_start": "1.125",
-        "ref_end": "1.348",
-        "expected_sha256": "eca0c93caa98ae329b7b74cd0b48a7f2e6596f0ed8b1fe93bce8c292c7c439a8",
-        "observed_sha256": "fa9889aa89c32866c58ba3b75867cb9930609df01ed7033ec2d8833c86dabe9c",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001285",
-        "work_id": "tlg0006.tlg043",
-        "document": "ogc001285",
-        "ref_start": "347",
-        "ref_end": "445",
-        "expected_sha256": "774dc3d22fa44f6652e839d50c806af3bee6fd225cdf9f3d129b2db1a60ff9a3",
-        "observed_sha256": "d0a3081513930e08f29b86b7d361cbf14a219a6213699f2cfd81f0434b0eca5f",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001285",
-        "work_id": "tlg0006.tlg043",
-        "document": "ogc001285",
-        "ref_start": "636",
-        "ref_end": "701",
-        "expected_sha256": "b64f4386010f64287297e968b67de38392668aa6a8e6bbefd525a75e2a0f0dd1",
-        "observed_sha256": "181603823e257e4edf45fd817d62b1bf3b83d9d09a6660845d4cf1d8cb56bab9",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001286",
-        "work_id": "tlg0006.tlg046",
-        "document": "ogc001286",
-        "ref_start": "183",
-        "ref_end": "238",
-        "expected_sha256": "8da1d3d9496bc87a5882d323772037c77d44cba2d2464c7a655069edb4890106",
-        "observed_sha256": "ca2205b3f03613309aa357e6f7199d60c9e62fee9d53793cc4699c87df706a76",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001286",
-        "work_id": "tlg0006.tlg046",
-        "document": "ogc001286",
-        "ref_start": "2.236",
-        "ref_end": "2.1077",
-        "expected_sha256": "3d002953c8e091009333099ba7fd729db883a84b544f13623dba523307556fe8",
-        "observed_sha256": "dab0f4c819ab337d837c7a44c5874e466fd8236ef6ee4d347eae4a453c7ac442",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001287",
-        "work_id": "tlg0006.tlg044",
-        "document": "ogc001287",
-        "ref_start": "2.229",
-        "ref_end": "2.589",
-        "expected_sha256": "c6cdf6b9cb8e38915fa48852e261cc8a518244b2f34110015530f08611cd3865",
-        "observed_sha256": "0358e13b88ce0302e2c441557ef6e10124ffa6bcca53323ff5db9fa300bec17b",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001287",
-        "work_id": "tlg0006.tlg044",
-        "document": "ogc001287",
-        "ref_start": "510",
-        "ref_end": "555",
-        "expected_sha256": "b7eccf45aa5177636adb59eb3280065560ef4b1b407983d63802eb693247317d",
-        "observed_sha256": "385f5b7faf53bb0cc321d60a663053bafb93cc660093cbbe9c711f68bd516ed3",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001287",
-        "work_id": "tlg0006.tlg044",
-        "document": "ogc001287",
-        "ref_start": "576",
-        "ref_end": "785",
-        "expected_sha256": "e2fac222f00f74df123b6a9d297e4ba72f86c3e7e10ee53529504a312c448fb8",
-        "observed_sha256": "ba705e1526b2b94abe9bdafd31daef679dd459cfd9d5a6926666f7c91756998b",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001287",
-        "work_id": "tlg0006.tlg044",
-        "document": "ogc001287",
-        "ref_start": "1.818",
-        "ref_end": "1.1062",
-        "expected_sha256": "886706cefcb3c9bb50e7fd9f1aec8d626d277c574e3c3f0e19b6409a3a0b9999",
-        "observed_sha256": "20abee84a9bd5d00856a619e492d9067a0ffe120c1ccb016909c21575b3d4156",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001288",
-        "work_id": "tlg0006.tlg042",
-        "document": "ogc001288",
-        "ref_start": "1.139",
-        "ref_end": "1.435",
-        "expected_sha256": "74f6b3a221e26b6e364fa43b4e721e9098e25d7bcedb81b663083db2749418c8",
-        "observed_sha256": "6c0d695d2ced83f3476366d75ae6ba6d06b9e2f73bcb0d519e29eb956b91ab20",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001288",
-        "work_id": "tlg0006.tlg042",
-        "document": "ogc001288",
-        "ref_start": "2.149",
-        "ref_end": "2.158",
-        "expected_sha256": "e6601178ea425e671eb0855874f8eb59ba4b237171bcda06404fd4fff40ad5fd",
-        "observed_sha256": "4a4c688676b90243ba23bccfb30b8ff13c0b23f3b30aa541b83c9fd29df705cc",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001288",
-        "work_id": "tlg0006.tlg042",
-        "document": "ogc001288",
-        "ref_start": "155",
-        "ref_end": "214",
-        "expected_sha256": "00312783377a65e0bbe2d1ac1d809ec3f45ae7392a3267ab1b53db285857db5c",
-        "observed_sha256": "febd543293ce2cba215775c786a1a433739284d592f131db2bd0474ed9730e59",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001288",
-        "work_id": "tlg0006.tlg042",
-        "document": "ogc001288",
-        "ref_start": "431",
-        "ref_end": "477",
-        "expected_sha256": "98df034f6623514e4ede9f5baaa3769c38daa5f3ea75d358155afa1582d1e660",
-        "observed_sha256": "4c6c2234dfc80d4209353b5489969872ca9049e93a91f3883e07be61d30c8462",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001288",
-        "work_id": "tlg0006.tlg042",
-        "document": "ogc001288",
-        "ref_start": "1.451",
-        "ref_end": "1.701",
-        "expected_sha256": "7ccf04b34db084aadecece54b8e9746cae4cadc3db8799ed93d027e6bb72c48a",
-        "observed_sha256": "cb6c458a64445126ba3a225589d487b61a208f8c917b959a99bfa5e21cdbe805",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001290",
-        "work_id": "tlg0006.tlg047",
-        "document": "ogc001290",
-        "ref_start": "2.228a",
-        "ref_end": "2.1140",
-        "expected_sha256": "ac8d889bda5ff1b983303a12607861e80f47ab6fccfdf238b898fe095666d94b",
-        "observed_sha256": "6b150a8bdccab4fe059bca5b02e4636fdd0cb95660420ac3466a974772f160e8",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001291",
-        "work_id": "tlg0006.tlg048",
-        "document": "ogc001291",
-        "ref_start": "201",
-        "ref_end": "229",
-        "expected_sha256": "7f1e52cf2de5287d57b3dd03279c0f7b36add401c98ac36a0acd78419d8b8592",
-        "observed_sha256": "7f1634e73268c07342da338eb6392cd9f105a192b5f33a7196de05b0bbcc8557",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001291",
-        "work_id": "tlg0006.tlg048",
-        "document": "ogc001291",
-        "ref_start": "1.817",
-        "ref_end": "1.1021",
-        "expected_sha256": "27769f4139bad4e5116ebd435e390f32f47bad2564a947685facd702becdd948",
-        "observed_sha256": "02e36ddde49eedef8921a880f7c18fb691afa6d85a132733e252f709fcbb8ffb",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001291",
-        "work_id": "tlg0006.tlg048",
-        "document": "ogc001291",
-        "ref_start": "1283",
-        "ref_end": "1308",
-        "expected_sha256": "2f7d1a6398d94d4e39b80a1a39f0c53780ac52ffed72b612f3d365e5d7b2b465",
-        "observed_sha256": "50d1af1a83f7da0a48a8086915a8086793a538341de2136a93a09c96cf67ed17",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001292",
-        "work_id": "tlg0006.tlg049",
-        "document": "ogc001292",
-        "ref_start": "1.830",
-        "ref_end": "1.963",
-        "expected_sha256": "0a42bbd27ea57c060dd8f766738c6cdf82e76cc45214a1ee5d16cfb7e6acd07c",
-        "observed_sha256": "c24e9e24a98c2ac477b7eba916ef26a346b713224e496a9f9ebc31a632d0294c",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001292",
-        "work_id": "tlg0006.tlg049",
-        "document": "ogc001292",
-        "ref_start": "1.981",
-        "ref_end": "1.1247",
-        "expected_sha256": "f325328dff40955cd66ec57b238507d2f3932e880a9df3935f0865f029e1480e",
-        "observed_sha256": "99542b00c1176b0c9caa53ed6264a1665ab0aa2e34a57d6165c098935d2adad2",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001293",
-        "work_id": "tlg0006.tlg050",
-        "document": "ogc001293",
-        "ref_start": "1.104",
-        "ref_end": "1.373",
-        "expected_sha256": "3b39e9db9c496766a8b791a76fb0be91b3337429ee9e380475cd6ac529a53a5e",
-        "observed_sha256": "6811a58d68524c66db30cc95b75b48a757d5fce294583df04de6a1e4e0bc3399",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001293",
-        "work_id": "tlg0006.tlg050",
-        "document": "ogc001293",
-        "ref_start": "1.401a",
-        "ref_end": "1.522",
-        "expected_sha256": "0b8832a2190da0b203362013da2cebcbdd4e953b99a5145ea22060774e2b4b0e",
-        "observed_sha256": "fac0c58aa18ce94ef4687c07bcdb2e72a19e5b6b18a57b0e1e5da14b3dbcd936",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001293",
-        "work_id": "tlg0006.tlg050",
-        "document": "ogc001293",
-        "ref_start": "518",
-        "ref_end": "559",
-        "expected_sha256": "1c677988cc5ca8f8ba0e8d06244f668863f86530667d456ccc9bac9de81d4c47",
-        "observed_sha256": "7bf3582e285903ca1b1cd9a55050e70d9bc796bdaa86c14b8a26831529be4a6c",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001293",
-        "work_id": "tlg0006.tlg050",
-        "document": "ogc001293",
-        "ref_start": "1.901",
-        "ref_end": "1.980",
-        "expected_sha256": "5f290cae5fac9f78ce46cbbd7fb7976476a4823e6fafa3339600573d62d8f40e",
-        "observed_sha256": "cb1da6bf56cbe04c46b59fde435247d9a874baca8a27568d4506edbabd24af78",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001294",
-        "work_id": "tlg0006.tlg051",
-        "document": "ogc001294",
-        "ref_start": "163",
-        "ref_end": "209",
-        "expected_sha256": "c4e4ab7196435bf4c7a237d7507f061ee024f357f0b50d4a63857b9614cc9e32",
-        "observed_sha256": "a9ce09a8e8e8411a843bcaeae4f1ddbed04d9cc266eef2d819493e5dc97777a3",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001294",
-        "work_id": "tlg0006.tlg051",
-        "document": "ogc001294",
-        "ref_start": "542",
-        "ref_end": "576",
-        "expected_sha256": "64eacc3bf536f06044c286b0bfbb4265b63fc5a4c6a4a7c6bea18e2015615037",
-        "observed_sha256": "b8f55bf90d8a639e9ef794f05cb0b8e5897a8337f878d164dbd6ceb73351b05e",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001295",
-        "work_id": "tlg0006.tlg052",
-        "document": "ogc001295",
-        "ref_start": "1.33",
-        "ref_end": "1.43",
-        "expected_sha256": "dd8bbab08434dac581a2c99f0ef9ccac5286a37001dcc23e103288eee9f920e4",
-        "observed_sha256": "f1859462cb6c77a65d4315abf58c64a3391dc8f209e5597f51e0b20fc6566b09",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001295",
-        "work_id": "tlg0006.tlg052",
-        "document": "ogc001295",
-        "ref_start": "223",
-        "ref_end": "265",
-        "expected_sha256": "c1dd14dd9ca8eade329ea3a9a19700e9af211c2b1f4dbbf1a7424174103c088d",
-        "observed_sha256": "12f40176e7f04b8d1adb4d191f9d555fb2c76410c820aa527252242a942b9cab",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001295",
-        "work_id": "tlg0006.tlg052",
-        "document": "ogc001295",
-        "ref_start": "691",
-        "ref_end": "728",
-        "expected_sha256": "e997c9c351eb3ee5ee4c90c89fe0417283dd9c75aa548184d5a1e1c86b9a8aef",
-        "observed_sha256": "8c8755683dc335ba88a662d995b3614e306cbeca6e2e6b7a64719d2682a96814",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      },
-      {
-        "edition_key": "classical-greek:ogc001295",
-        "work_id": "tlg0006.tlg052",
-        "document": "ogc001295",
-        "ref_start": "894",
-        "ref_end": "996",
-        "expected_sha256": "85030e8ee6854a1562191b8c6d2bf09d10b4cf14d0848b13769b9801a7052470",
-        "observed_sha256": "dc1a4fd309695c18962bdd0570e5ad320ec8f8b07d0621b3fd5846d93b543fa0",
-        "state": "edition_differs",
-        "reason": "digest_mismatch"
-      }
-    ]
+    "non_matching_records": []
   },
   "commentary": {
     "available_notes": 39309,
@@ -1109,8 +580,8 @@
         }
       ]
     },
-    "author_anchors_count": 1783,
-    "author_anchor_collisions_resolved": 178
+    "author_anchors_count": 1784,
+    "author_anchor_collisions_resolved": 177
   },
   "licenses": {
     "by_license_string": {
@@ -1160,24 +631,6 @@
   },
   "documented_exclusions": [
     {
-      "edition_key": "classical-greek:ogc000596",
-      "work_id": "tlg0199.tlg001",
-      "reason": "incompatible_english_edition",
-      "detail": "Cached Perseus English records for Bacchylides Epinicians (tlg0199.tlg001) are structurally corrupted; English suppressed while the Greek edition remains readable."
-    },
-    {
-      "edition_key": "classical-greek:ogc000597",
-      "work_id": "tlg0199.tlg002",
-      "reason": "incompatible_english_edition",
-      "detail": "Cached Perseus English records for Bacchylides Dithyrambs (tlg0199.tlg002) are structurally corrupted; English suppressed while the Greek edition remains readable."
-    },
-    {
-      "edition_key": "imperial-greek:ogc001212",
-      "work_id": "tlg0557.tlg003",
-      "reason": "no_matching_references",
-      "detail": "Availability index listed a candidate translation, but zero blocks matched rendered Greek references."
-    },
-    {
       "edition_key": "church-fathers-early:ogc001570",
       "work_id": "tlg2022.tlg040",
       "reason": "wrong_oration",
@@ -1188,21 +641,15 @@
       "work_id": "tlg0064.tlg001",
       "reason": "front_matter_only",
       "detail": "The Schoff record contains title pages and copyright notices only."
-    },
-    {
-      "edition_key": "late-antique-greek:ogc001828",
-      "work_id": "tlg2052.tlg001",
-      "reason": "mixed_ocr_columns",
-      "detail": "Cory text held for review. The scan remains linked."
     }
   ],
   "commentators_pages": 48,
   "category_pages": 110,
-  "search_index_entries": 6515,
+  "search_index_entries": 6516,
   "html_pages": 53135,
   "total_files": 53408,
-  "total_bytes": 2191323943,
-  "total_mib": 2089.81,
+  "total_bytes": 2191839069,
+  "total_mib": 2090.3,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -1211,40 +658,40 @@
   "org_shards": {
     "hub": {
       "files": 172,
-      "bytes": 9423198,
+      "bytes": 9425403,
       "mib": 8.99,
       "largest_file": "works/index.html",
-      "largest_file_kib": 2152.2,
+      "largest_file_kib": 2152.6,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
       "files": 9865,
-      "bytes": 393861909,
-      "mib": 375.62,
+      "bytes": 394036510,
+      "mib": 375.78,
       "largest_file": "classical/dclp-varia-1/part-2.html",
       "largest_file_kib": 1776.8,
       "within_github_pages_1gb_limit": true
     },
     "imperial": {
       "files": 12179,
-      "bytes": 450732204,
-      "mib": 429.85,
+      "bytes": 450760598,
+      "mib": 429.88,
       "largest_file": "imperial/tlg0732-tlg005/part-2.html",
       "largest_file_kib": 1424.9,
       "within_github_pages_1gb_limit": true
     },
     "late-antique": {
       "files": 8796,
-      "bytes": 327593016,
-      "mib": 312.42,
+      "bytes": 327890064,
+      "mib": 312.7,
       "largest_file": "late-antique/tlg4036-tlg001/book-2.html",
       "largest_file_kib": 1122.2,
       "within_github_pages_1gb_limit": true
     },
     "patristics-early": {
       "files": 5223,
-      "bytes": 177551464,
-      "mib": 169.33,
+      "bytes": 177564342,
+      "mib": 169.34,
       "largest_file": "patristics-early/tlg2040-tlg004/part-3.html",
       "largest_file_kib": 1301.3,
       "within_github_pages_1gb_limit": true
