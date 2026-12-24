@@ -1,12 +1,12 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "f9cb0a85decbc9d4acec7ba1fe21102443a75138",
+  "generator_git_rev": "5c4afcc4bd6905ee6fd48bd11dc50cb638a3227a",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-24T14:35:52Z",
+  "generated_at_utc": "2026-12-24T14:41:05Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -54,8 +54,8 @@
     "hgv": 5314,
     "ai": 3000,
     "collections": 102,
-    "greek_available": 8142,
-    "greek_unavailable": 26,
+    "greek_available": 8168,
+    "greek_unavailable": 0,
     "verification_states": {
       "verified_match": 3000,
       "edition_differs": 0,
@@ -65,7 +65,8 @@
       "HGV": 5302,
       "Milligan": 12
     },
-    "hgv_field_note": "Legacy count of all human translations, including printed editions."
+    "hgv_field_note": "Legacy count of all human translations, including printed editions.",
+    "_non_matching_records": []
   },
   "verification_states": {
     "verified_match": 65252,
@@ -1200,8 +1201,8 @@
   "search_index_entries": 6515,
   "html_pages": 53135,
   "total_files": 53408,
-  "total_bytes": 2191576302,
-  "total_mib": 2090.05,
+  "total_bytes": 2191648041,
+  "total_mib": 2090.12,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -1274,10 +1275,10 @@
     },
     "papyri": {
       "files": 188,
-      "bytes": 30868304,
-      "mib": 29.44,
+      "bytes": 30940043,
+      "mib": 29.51,
       "largest_file": "papyri/p-mich-3.html",
-      "largest_file_kib": 1817.5,
+      "largest_file_kib": 1851.8,
       "within_github_pages_1gb_limit": true
     },
     "inscriptions": {
@@ -1353,6 +1354,7 @@
     "horapollo_blocks_withheld": 615,
     "other_nontranslations_withheld": 5,
     "greek_verse_repairs": 4,
-    "chapter_headings_marked": 1
+    "chapter_headings_marked": 1,
+    "papyri_greek_restored": 26
   }
 }
