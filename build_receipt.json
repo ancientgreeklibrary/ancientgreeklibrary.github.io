@@ -1,12 +1,12 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "5c4afcc4bd6905ee6fd48bd11dc50cb638a3227a",
+  "generator_git_rev": "7b25a931b6a506d9de8176580a8d0dc1bc63af43",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-24T14:41:05Z",
+  "generated_at_utc": "2026-12-24T14:47:58Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -14,8 +14,8 @@
       "bytes": 159387648
     },
     "taxonomy_db": {
-      "sha256": "2f12ffc8ff9a5fcdea41f1cbced4cb44f771aacfe2178545a431aa3d73cf53db",
-      "bytes": 4886528
+      "sha256": "6d696bb7e6ba86b4d40db534f846a49e799885340e4f303db1218522ec1f5ce1",
+      "bytes": 4890624
     },
     "ai_translations_db": {
       "sha256": "32b6faeae513f70f1fc3905a8cfc0807cb564c43b650d0913ee6c302be20e6a1",
@@ -26,7 +26,7 @@
       "bytes": 226836480
     },
     "human_translations_db": {
-      "sha256": "da693b784bc2732f70091dc3056326f5e7c3bed4da833673da7513f4468af6df",
+      "sha256": "8da65d92d7c3ea1073c3e284ed347aa14be1456a6648b3b8c5072ad586600b47",
       "bytes": 100032512
     }
   },
@@ -42,11 +42,11 @@
   "greek_only_editions": 3169,
   "greek_only_works_count": 3169,
   "same_passage_overlap_works": 66,
-  "same_passage_overlap_blocks": 16998,
+  "same_passage_overlap_blocks": 16997,
   "both_semantics_note": "html_both counts editions where both human and AI translations appear somewhere in the work; same_passage_overlap_works and same_passage_overlap_blocks count overlap on identical references.",
   "sections_count": 48028,
   "passages_rendered": 2059952,
-  "human_passages_rendered": 151351,
+  "human_passages_rendered": 151350,
   "ai_passages_rendered": 62300,
   "greek_only_passages": 1533552,
   "papyri": {
@@ -1201,8 +1201,8 @@
   "search_index_entries": 6515,
   "html_pages": 53135,
   "total_files": 53408,
-  "total_bytes": 2191648041,
-  "total_mib": 2090.12,
+  "total_bytes": 2191323943,
+  "total_mib": 2089.81,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -1219,48 +1219,48 @@
     },
     "classical": {
       "files": 9865,
-      "bytes": 393849747,
-      "mib": 375.6,
+      "bytes": 393861909,
+      "mib": 375.62,
       "largest_file": "classical/dclp-varia-1/part-2.html",
       "largest_file_kib": 1776.8,
       "within_github_pages_1gb_limit": true
     },
     "imperial": {
       "files": 12179,
-      "bytes": 450742324,
-      "mib": 429.86,
+      "bytes": 450732204,
+      "mib": 429.85,
       "largest_file": "imperial/tlg0732-tlg005/part-2.html",
       "largest_file_kib": 1424.9,
       "within_github_pages_1gb_limit": true
     },
     "late-antique": {
       "files": 8796,
-      "bytes": 327761359,
-      "mib": 312.58,
+      "bytes": 327593016,
+      "mib": 312.42,
       "largest_file": "late-antique/tlg4036-tlg001/book-2.html",
       "largest_file_kib": 1122.2,
       "within_github_pages_1gb_limit": true
     },
     "patristics-early": {
       "files": 5223,
-      "bytes": 177669379,
-      "mib": 169.44,
+      "bytes": 177551464,
+      "mib": 169.33,
       "largest_file": "patristics-early/tlg2040-tlg004/part-3.html",
       "largest_file_kib": 1301.3,
       "within_github_pages_1gb_limit": true
     },
     "patristics-late": {
       "files": 8865,
-      "bytes": 380814740,
-      "mib": 363.17,
+      "bytes": 380825870,
+      "mib": 363.18,
       "largest_file": "patristics-late/tlg4090-tlg108/part-1.html",
       "largest_file_kib": 1579.4,
       "within_github_pages_1gb_limit": true
     },
     "byzantine": {
       "files": 6157,
-      "bytes": 273901940,
-      "mib": 261.21,
+      "bytes": 273850928,
+      "mib": 261.16,
       "largest_file": "byzantine/tlg4040-tlg001/part-1.html",
       "largest_file_kib": 2717.6,
       "within_github_pages_1gb_limit": true
@@ -1355,6 +1355,9 @@
     "other_nontranslations_withheld": 5,
     "greek_verse_repairs": 4,
     "chapter_headings_marked": 1,
-    "papyri_greek_restored": 26
+    "papyri_greek_restored": 26,
+    "latin_blocks_withheld": 1,
+    "additional_back_matter_cuts": 6,
+    "companion_labels": 69
   }
 }
