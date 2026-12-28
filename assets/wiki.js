@@ -652,7 +652,7 @@
     const coarse = selected.find((c) => c.edition?.wholeOnly);
     if (coarse)
       notices.push(
-        coarse.label + " is aligned by complete book or dialogue. Finer passage boundaries are unavailable."
+        coarse.label + " uses the whole-work reader. Each range shows the closest verified match."
       );
     if (flags.syntax && greek) {
       const some = rows.some((r) => r.tokens?.some((t) => t.relation || t.deprel));

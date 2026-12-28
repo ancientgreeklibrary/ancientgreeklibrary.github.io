@@ -641,9 +641,9 @@
   "category_pages": 110,
   "search_index_entries": 6517,
   "html_pages": 53137,
-  "total_files": 53781,
-  "total_bytes": 2215048112,
-  "total_mib": 2112.43,
+  "total_files": 54077,
+  "total_bytes": 2234188351,
+  "total_mib": 2130.69,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -651,9 +651,9 @@
   "checksums_manifest": "checksums.json",
   "org_shards": {
     "hub": {
-      "files": 543,
-      "bytes": 32367132,
-      "mib": 30.87,
+      "files": 839,
+      "bytes": 51507371,
+      "mib": 49.12,
       "largest_file": "works/index.html",
       "largest_file_kib": 2153.2,
       "within_github_pages_1gb_limit": true
@@ -817,6 +817,28 @@
     ]
   },
   "english_editions": {
+    "baseline_manifest_sha256": "eb380a29f5b2fa05ba3ac10f38bb0339596af287f434e0a496e8b213f992218c",
+    "generator_git_rev": "90f41754f71fb028d9ce902efbbf9bcfe50dc706",
+    "bible_git_rev": "3ac1b5e62db232f527eb629db600743644fc7296",
+    "catalog": "assets/editions/translations/catalog.json",
+    "catalog_sha256": "795b6fda662e696b24cda4dafdb0ca69d581380020f9cf6c02fc052fe0e33006",
+    "scope": "Includes the first English release and additional historical classical and Septuagint comparisons. Counts above describe the base HTML corpus.",
+    "works": 267,
+    "additional_work_editions": 656,
+    "whole_work_only": 322,
+    "additional_by_license": {
+      "Public domain": 463,
+      "CC0 1.0": 111,
+      "CC BY-SA 4.0": 55,
+      "CC BY 4.0": 27
+    },
+    "web_corrections": [
+      "Acts.19.40",
+      "2Cor.13.12",
+      "2Cor.13.13"
+    ]
+  },
+  "english_editions_1": {
     "baseline_manifest_sha256": "e159e39aaaa7e2caffb6abbcedfbc326ad3f1d73fc9a47737a86246b1b1b28ed",
     "generator_git_rev": "656fa54419806451a2d8bf3b9234645d7e0b8206",
     "bible_git_rev": "3ac1b5e62db232f527eb629db600743644fc7296",
