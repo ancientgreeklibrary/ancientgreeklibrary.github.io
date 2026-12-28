@@ -1,20 +1,20 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "b3f987cef5486751ab98000eed91059db2f9defd",
+  "generator_git_rev": "51d8d03596d809ebef894d98bf701945a82ad54b",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-28T23:09:02Z",
+  "generated_at_utc": "2026-12-28T23:41:29Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
-      "sha256": "830d550e87ac90f12b846bea1d2a1269ffabc34c9a091fc380ac5f014b918aa9",
+      "sha256": "95a671c4e6ec7d19f334318c0b63cb64b95cbd31c5ac99d0d01e9023cdcf37f9",
       "bytes": 159387648
     },
     "taxonomy_db": {
-      "sha256": "0f05a1b5650780b3f2a4acb113dd7233484882a8f8b1717e5902efb611d4b95b",
+      "sha256": "2bd1d9ef9c96989bea53feda4d779d01d2dcd176f8a623250749563f127c35a5",
       "bytes": 4923392
     },
     "ai_translations_db": {
@@ -22,39 +22,39 @@
       "bytes": 77004800
     },
     "extra_corpora_db": {
-      "sha256": "db7951fe9579075e9f37bcb6c9c0e79e39b376aa609d47d6513b26273f37e7f0",
-      "bytes": 230207488
+      "sha256": "c58a3a8b7b76a89deac65e52c6eae23ce6d728f092042d0c5854e2b174aa72cd",
+      "bytes": 230301696
     },
     "human_translations_db": {
-      "sha256": "5e770ec7f2dd2c68213cfbdccf1c85fcb80ab1996a467063685a4e730a1bc436",
-      "bytes": 100741120
+      "sha256": "1de155abe9cb6a902009cce192b381a297806029165cfef32fdcb985ff7d9b37",
+      "bytes": 100757504
     }
   },
-  "works_count": 4489,
-  "all_literary_and_biblical_editions": 4489,
-  "html_editions": 4489,
-  "html_human_only": 1218,
+  "works_count": 4492,
+  "all_literary_and_biblical_editions": 4492,
+  "html_editions": 4492,
+  "html_human_only": 1219,
   "html_ai_only": 36,
   "html_both": 66,
-  "html_neither": 3169,
-  "translated_works_count": 1320,
+  "html_neither": 3171,
+  "translated_works_count": 1321,
   "compressed_greek_only_editions": 0,
-  "greek_only_editions": 3169,
-  "greek_only_works_count": 3169,
+  "greek_only_editions": 3171,
+  "greek_only_works_count": 3171,
   "same_passage_overlap_works": 66,
   "same_passage_overlap_blocks": 16997,
   "both_semantics_note": "html_both counts editions where both human and AI translations appear somewhere in the work; same_passage_overlap_works and same_passage_overlap_blocks count overlap on identical references.",
-  "sections_count": 48155,
-  "passages_rendered": 2061859,
-  "human_passages_rendered": 152199,
+  "sections_count": 48165,
+  "passages_rendered": 2061897,
+  "human_passages_rendered": 152207,
   "ai_passages_rendered": 62300,
-  "greek_only_passages": 1531302,
+  "greek_only_passages": 1531332,
   "papyri": {
-    "total": 8168,
-    "hgv": 5314,
+    "total": 8169,
+    "hgv": 5315,
     "ai": 3000,
     "collections": 102,
-    "greek_available": 8168,
+    "greek_available": 8169,
     "greek_unavailable": 0,
     "verification_states": {
       "verified_match": 3000,
@@ -62,11 +62,10 @@
       "not_checked": 0
     },
     "human_by_source": {
-      "HGV": 5302,
+      "HGV": 5303,
       "Milligan": 12
     },
-    "hgv_field_note": "Legacy count of all human translations, including printed editions.",
-    "_non_matching_records": []
+    "hgv_field_note": "Legacy count of all human translations, including printed editions."
   },
   "verification_states": {
     "verified_match": 65300,
@@ -495,9 +494,9 @@
     ]
   },
   "edition_identity": {
-    "total_editions": 4489,
-    "unique_edition_keys": 4489,
-    "unique_slugs": 4489,
+    "total_editions": 4492,
+    "unique_edition_keys": 4492,
+    "unique_slugs": 4492,
     "colliding_tlg_groups": {
       "tlg1270.tlg001": [
         {
@@ -587,23 +586,23 @@
     "by_license_string": {
       "CC-BY-SA-4.0": 2335,
       "PD": 1262,
-      "CC BY-SA 4.0": 386,
+      "CC BY-SA 4.0": 395,
       "CC-BY-4.0": 235,
       "CC BY 4.0": 131,
       "CC BY 3.0": 34,
       "Public Domain / CC BY-SA 4.0": 31,
       "CC0-1.0": 27,
+      "Public Domain": 14,
       "Public Domain / CC BY-SA 3.0": 12,
       "PD (ancient Greek text; public-domain Gutenberg edition)": 3,
       "PD (ancient text); GLAUx corpus CC BY-SA 4.0": 3,
-      "Public Domain": 3,
-      "PD (ancient text); GLAUx CC BY-SA 4.0": 2,
       "CC BY 2.5": 2,
-      "PD (ancient poem); Wikisource transcription CC BY-SA 4.0": 1,
+      "PD (ancient text); GLAUx CC BY-SA 4.0": 2,
       "CC BY-SA 3.0": 1,
+      "CC-BY-3.0": 1,
       "ODbL 1.0 / DbCL 1.0": 1,
       "PD (Teubner 1912); Wikisource transcription CC BY-SA 4.0": 1,
-      "CC-BY-3.0": 1,
+      "PD (ancient poem); Wikisource transcription CC BY-SA 4.0": 1,
       "PD (ancient text); First1KGreek/Perseus CC BY-SA 4.0": 1
     },
     "authoritative_collections": {
@@ -639,11 +638,11 @@
   ],
   "commentators_pages": 48,
   "category_pages": 110,
-  "search_index_entries": 6542,
-  "html_pages": 53279,
-  "total_files": 54220,
-  "total_bytes": 2237939798,
-  "total_mib": 2134.27,
+  "search_index_entries": 6545,
+  "html_pages": 53292,
+  "total_files": 54233,
+  "total_bytes": 2238110412,
+  "total_mib": 2134.43,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -652,10 +651,10 @@
   "org_shards": {
     "hub": {
       "files": 839,
-      "bytes": 51543350,
+      "bytes": 51549688,
       "mib": 49.16,
       "largest_file": "works/index.html",
-      "largest_file_kib": 2164.3,
+      "largest_file_kib": 2166.6,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
@@ -675,9 +674,9 @@
       "within_github_pages_1gb_limit": true
     },
     "late-antique": {
-      "files": 8882,
-      "bytes": 329742719,
-      "mib": 314.47,
+      "files": 8895,
+      "bytes": 329900320,
+      "mib": 314.62,
       "largest_file": "late-antique/tlg4036-tlg001/book-2.html",
       "largest_file_kib": 1122.2,
       "within_github_pages_1gb_limit": true
@@ -716,7 +715,7 @@
     },
     "papyri": {
       "files": 188,
-      "bytes": 30940043,
+      "bytes": 30946718,
       "mib": 29.51,
       "largest_file": "papyri/p-mich-3.html",
       "largest_file_kib": 1851.8,
@@ -859,5 +858,13 @@
       "2Cor.13.12",
       "2Cor.13.13"
     ]
+  },
+  "wave14_followup": {
+    "greek_editions": 3,
+    "greek_passages": 38,
+    "english_passages": 8,
+    "papyrus_translation_excerpts": 1,
+    "greek_scope": "Rhetorius, seven planets and three fragments. Proclus, Platonic Theology I.1–2.",
+    "english_scope": "Thomas Taylor on Proclus and Mark Depauw on P.Oxy. I 34 verso (excerpt)."
   }
 }
