@@ -641,9 +641,9 @@
   "category_pages": 110,
   "search_index_entries": 6517,
   "html_pages": 53137,
-  "total_files": 53410,
-  "total_bytes": 2192107439,
-  "total_mib": 2090.56,
+  "total_files": 53420,
+  "total_bytes": 2194273090,
+  "total_mib": 2092.62,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -651,9 +651,9 @@
   "checksums_manifest": "checksums.json",
   "org_shards": {
     "hub": {
-      "files": 172,
-      "bytes": 9426812,
-      "mib": 8.99,
+      "files": 182,
+      "bytes": 11592463,
+      "mib": 11.06,
       "largest_file": "works/index.html",
       "largest_file_kib": 2153.2,
       "within_github_pages_1gb_limit": true
@@ -800,5 +800,20 @@
     "latin_blocks_withheld": 1,
     "additional_back_matter_cuts": 6,
     "companion_labels": 69
+  },
+  "reader_update": {
+    "baseline_manifest_sha256": "c94a50185ef7d2a473b4075f199fcc558ced0c94226da78ab3bc07498b0b4f7c",
+    "generator_git_rev": "572059b2938531ae4272986a1e54c1641159f188",
+    "scope": "Shared reader, downloads, owl seal and hub reading guide. Corpus and translations unchanged.",
+    "formats": [
+      "pdf",
+      "docx",
+      "epub",
+      "html",
+      "txt",
+      "md",
+      "csv",
+      "json"
+    ]
   }
 }

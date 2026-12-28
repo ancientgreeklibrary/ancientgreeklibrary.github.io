@@ -310,204 +310,18 @@
     });
   }
 
-  // 3. Reader layout, text-view & translation-source toggles (independent axes)
-  var reader = document.getElementById("reader-root");
-  if (reader) {
-    var layoutGroup = reader.querySelector('[aria-label="Reading layout"]');
-    if (layoutGroup && !layoutGroup.querySelector('[data-layout-mode="continuous"]')) {
-      var contBtn = document.createElement("button");
-      contBtn.className = "btn";
-      contBtn.type = "button";
-      contBtn.setAttribute("data-layout-mode", "continuous");
-      contBtn.textContent = "Continuous";
-      layoutGroup.appendChild(contBtn);
-    }
-    var sourceBtns = Array.prototype.slice.call(
-      reader.querySelectorAll('[data-tr-mode="human"], [data-tr-mode="both"], [data-tr-mode="ai"]')
-    );
-    var filterBtns = Array.prototype.slice.call(
-      reader.querySelectorAll('[data-tr-mode="greek"], [data-tr-mode="translation"]')
-    );
-    var layoutBtns = Array.prototype.slice.call(reader.querySelectorAll("[data-layout-mode]"));
-    var passageRows = reader.querySelectorAll(".passage-row");
-    var refSpans = reader.querySelectorAll(".passage-ref span");
-    var aiBanner = reader.querySelector(".ai-banner");
-    var hasSourceBtns = sourceBtns.length > 0;
-    var hasTranslationBtn = !!reader.querySelector('[data-tr-mode="translation"]');
-    var hasHumanBtn = !!reader.querySelector('[data-tr-mode="human"]');
-    var hasAiBtn = !!reader.querySelector('[data-tr-mode="ai"]');
-
-    // Insert a subtle visual hairline separator between Source and Filter pills if grouped together
-    if (sourceBtns.length > 0 && filterBtns.length > 0) {
-      var firstFilter = filterBtns[0];
-      if (
-        firstFilter.parentElement === sourceBtns[0].parentElement &&
-        !(firstFilter.previousElementSibling && firstFilter.previousElementSibling.classList.contains("reader-toolbar-sep"))
-      ) {
-        var sep = document.createElement("span");
-        sep.className = "reader-toolbar-sep";
-        sep.setAttribute("aria-hidden", "true");
-        firstFilter.parentElement.insertBefore(sep, firstFilter);
-      }
-    }
-
-    var activeSource = reader.classList.contains("reader-mode-ai")
-      ? "ai"
-      : (reader.classList.contains("reader-mode-both")
-          ? "both"
-          : (hasHumanBtn ? "human" : (hasAiBtn ? "ai" : "")));
-    var textFilter = reader.classList.contains("reader-greek-only")
-      ? "greek"
-      : (reader.classList.contains("reader-translation-only") ? "translation" : "parallel");
-    var currentLayout = reader.classList.contains("reader-continuous")
-      ? "continuous"
-      : (reader.classList.contains("reader-stacked") ? "stacked" : "side");
-
-    function syncRefPrefix(isContinuous) {
-      refSpans.forEach(function (sp) {
-        var orig = sp.getAttribute("data-orig-ref");
-        if (orig === null) {
-          orig = sp.textContent || "";
-          sp.setAttribute("data-orig-ref", orig);
-        }
-        sp.textContent = isContinuous ? orig.replace(/^#\s*/, "") : orig;
-      });
-    }
-    function syncEmptyTranslationRows(isTranslationOnly, src) {
-      passageRows.forEach(function (row) {
-        if (!isTranslationOnly) {
-          row.classList.remove("tr-empty");
-          return;
-        }
-        var hasVis = src === "human"
-          ? !!row.querySelector(".tr-human")
-          : (src === "ai" ? !!row.querySelector(".tr-ai") : !!row.querySelector(".tr-block"));
-        row.classList.toggle("tr-empty", !hasVis);
-      });
-    }
-    function renderReaderState() {
-      // Continuous mode displays one clean stream; if Compare was active, step cleanly to Human
-      if (currentLayout === "continuous" && textFilter === "translation" && activeSource === "both") {
-        activeSource = hasHumanBtn ? "human" : "ai";
-      }
-      reader.classList.remove(
-        "reader-mode-human",
-        "reader-mode-ai",
-        "reader-mode-both",
-        "reader-greek-only",
-        "reader-translation-only",
-        "reader-stacked",
-        "reader-continuous"
-      );
-      if (activeSource) {
-        reader.classList.add("reader-mode-" + activeSource);
-      }
-      if (textFilter === "greek") {
-        reader.classList.add("reader-greek-only");
-      } else if (textFilter === "translation") {
-        reader.classList.add("reader-translation-only");
-      }
-      if (currentLayout === "stacked") {
-        reader.classList.add("reader-stacked");
-      } else if (currentLayout === "continuous") {
-        reader.classList.add("reader-continuous");
-      }
-
-      syncRefPrefix(currentLayout === "continuous");
-      syncEmptyTranslationRows(textFilter === "translation", activeSource || "human");
-
-      // Exploratory AI Draft Notice is ONLY shown when AI translation text is actually on screen
-      if (aiBanner) {
-        var aiVisible = textFilter !== "greek" && (activeSource === "ai" || activeSource === "both");
-        aiBanner.hidden = !aiVisible;
-      }
-
-      // Source button stays visibly active across Greek Only, Translation Only, and Continuous
-      sourceBtns.forEach(function (b) {
-        var isAct = b.getAttribute("data-tr-mode") === activeSource;
-        b.classList.toggle("active", isAct);
-        b.setAttribute("aria-pressed", isAct ? "true" : "false");
-      });
-      filterBtns.forEach(function (b) {
-        var isAct = b.getAttribute("data-tr-mode") === textFilter;
-        b.classList.toggle("active", isAct);
-        b.setAttribute("aria-pressed", isAct ? "true" : "false");
-      });
-      layoutBtns.forEach(function (b) {
-        var isAct = b.getAttribute("data-layout-mode") === currentLayout;
-        b.classList.toggle("active", isAct);
-        b.setAttribute("aria-pressed", isAct ? "true" : "false");
-      });
-    }
-
-    sourceBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var src = btn.getAttribute("data-tr-mode") || "human";
-        activeSource = src;
-        // Dual-translation Compare does not merge into Continuous stream
-        if (src === "both" && currentLayout === "continuous") {
-          currentLayout = "side";
-        }
-        // Clicking a translation source from Greek Only brings back English:
-        // stay in a clean Continuous stream if Continuous is active, else Greek + English
-        if (textFilter === "greek") {
-          textFilter = currentLayout === "continuous" ? "translation" : "parallel";
-        }
-        renderReaderState();
-      });
-    });
-
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var mode = btn.getAttribute("data-tr-mode") || "greek";
-        if (mode === "greek") {
-          if (textFilter === "greek" && hasSourceBtns && currentLayout !== "continuous") {
-            textFilter = "parallel";
-          } else {
-            textFilter = "greek";
-          }
-        } else if (mode === "translation") {
-          if (textFilter === "translation" && currentLayout !== "continuous") {
-            textFilter = "parallel";
-          } else {
-            textFilter = "translation";
-          }
-        }
-        renderReaderState();
-      });
-    });
-
-    layoutBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var lay = btn.getAttribute("data-layout-mode") || "side";
-        var wasContinuous = currentLayout === "continuous";
-        currentLayout = lay;
-        if (lay === "continuous") {
-          if (textFilter === "parallel") {
-            textFilter = hasTranslationBtn ? "translation" : "greek";
-          }
-        } else if (wasContinuous && hasSourceBtns) {
-          // Returning from Continuous to Side-by-Side / Stacked restores Greek + English view
-          textFilter = "parallel";
-        }
-        renderReaderState();
-      });
-    });
-
-    // Apply initial state immediately so .ai-banner hidden property matches default mode
-    renderReaderState();
-  }
+  // Reader controls and whole-work downloads are mounted by the Library adapter below.
   document.addEventListener("click", function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a.ai-report-link") : null;
     if (!a) return;
-    var row = a.closest(".passage-row");
+    var row = a.closest(".passage-row, .ed-unit");
     if (!row) return;
     var wid = a.getAttribute("data-report-work") || "";
     var ref = a.getAttribute("data-report-ref") || "";
     var grcEl = row.querySelector(".greek-text");
     var aiEl = row.querySelector(".tr-ai .en-text");
-    var grc = grcEl ? grcEl.textContent.trim().slice(0, 500) : "";
-    var ai = aiEl ? aiEl.textContent.trim().slice(0, 500) : "";
+    var grc = (a.dataset.greek || (grcEl ? grcEl.textContent : "")).trim().slice(0, 500);
+    var ai = (a.dataset.english || (aiEl ? aiEl.textContent : "")).trim().slice(0, 500);
     var body = [
       "**Work ID:** `" + wid + "`",
       "**Reference:** `" + ref + "`",
@@ -617,4 +431,874 @@
       });
     }
   }
+})();
+
+/* Shared by the static Library and the Archive. No dependencies at reading time. */
+(function (global) {
+  "use strict";
+  const current = document.currentScript?.src || location.href;
+  const base = new URL(new URL(current).pathname.endsWith("/wiki.js") ? "editions/" : "./", current);
+  const titles = {
+    greek: "Greek",
+    human: "Human translation",
+    ai: "AI draft",
+    traditional: "AI draft · Traditional",
+  };
+  const layouts = { parallel: "Side by side", interlinear: "Interlinear", sequence: "In sequence" };
+  const formats = {
+    pdf: "PDF",
+    docx: "Word (.docx)",
+    epub: "EPUB",
+    html: "Web page (.html)",
+    txt: "Plain text",
+    md: "Markdown",
+    json: "JSON",
+    csv: "CSV",
+  };
+  const analysisLabels = {
+    gloss: "Lemmas & glosses",
+    tags: "Morphology & tags",
+    syntax: "Syntax & dependencies",
+    notes: "Study notes",
+  };
+  const unique = (values) => Array.from(new Set(values.filter(Boolean)));
+  const available = (book) => Object.keys(titles).filter((k) => book.rows.some((r) => r[k]?.trim()));
+  const isAI = (k) => k === "ai" || k === "traditional";
+  const clean = (text) => String(text || "").trim();
+  function annotations(row, flags) {
+    const lines = [];
+    if (flags.gloss || flags.tags || flags.syntax) {
+      for (const [i, t] of (row.tokens || []).entries()) {
+        const data = [String(i + 1) + "  " + (t.text || t.form || "")];
+        if (flags.gloss) data.push(t.lemma, t.gloss);
+        if (flags.tags) data.push(t.upos, t.xpos, t.feats, t.robinson, t.strongs);
+        if (flags.syntax && (t.relation || t.deprel)) {
+          const head = t.head_sent ?? t.head;
+          const pos = t.sentence_token_index;
+          data.push(
+            t.sentence_index == null ? "" : "s" + t.sentence_index + (pos == null ? "" : "." + pos),
+            t.relation || t.deprel,
+            head == null ? "" : "head " + head
+          );
+        }
+        if (t.uncertainty_flagged) data.push("uncertain");
+        lines.push(unique(data).join("  ·  "));
+      }
+    }
+    if (flags.notes && row.notes) lines.push(row.notes);
+    return lines.join("\n");
+  }
+  // A common sequence of headings, rows and notes feeds every visual writer.
+  // In continuous parallel mode a row contains one independent stream per text.
+  function compose(book, options) {
+    const { sources, layout, continuous } = options;
+    const flags = options.annotations || {};
+    const choices = available(book);
+    if (
+      !sources.length ||
+      new Set(sources).size !== sources.length ||
+      sources.some((k) => !choices.includes(k)) ||
+      !Object.hasOwn(layouts, layout)
+    ) {
+      throw Error("Choose at least one available text and a reading layout.");
+    }
+    const selected = sources.map((key) => ({ key, label: titles[key] }));
+    const greek = sources.includes("greek");
+    const hasAI = sources.some(isAI);
+    const rows = book.rows.filter((r) => sources.some((k) => r[k]));
+    const credits = unique([
+      book.edition,
+      book.identifier,
+      sources.includes("human") && book.human,
+      hasAI && book.ai,
+      ...(greek ? rows.map((r) => r.sourceNote) : []),
+      book.url,
+    ]);
+    const notices = [];
+    if (flags.syntax && greek) {
+      const some = rows.some((r) => r.tokens?.some((t) => t.relation || t.deprel));
+      if (!some)
+        notices.push(
+          "No dependency relations were supplied for this reading. Choose neural parsing in the Archive to request a parse."
+        );
+      else if (rows.some((r) => r.tokens?.some((t) => !t.relation && !t.deprel)))
+        notices.push("Dependency analysis is available for only part of this reading.");
+    }
+    if (hasAI) {
+      notices.push("Exploratory AI draft. Verify the translation against the Greek before citing it.");
+      for (const state of ["mismatch", "unverified"]) {
+        const refs = unique(
+          rows
+            .filter((r) => r.verification === state && sources.some((k) => isAI(k) && r[k]))
+            .map((r) => r.ref)
+        );
+        if (refs.length)
+          notices.push(
+            (state === "mismatch" ? "AI source differs from this edition" : "AI source match unverified") +
+              " in " +
+              refs.length +
+              " passage" +
+              (refs.length === 1 ? "" : "s") +
+              " (" +
+              refs.slice(0, 6).join(", ") +
+              (refs.length > 6 ? "…" : "") +
+              ")."
+          );
+      }
+    }
+    const totals = selected.map((c) => ({ ...c, count: rows.filter((r) => r[c.key]).length }));
+    const gaps = totals.filter((c) => c.count < book.rows.length);
+    if (gaps.length)
+      notices.push(
+        gaps
+          .map(
+            (c) =>
+              c.label +
+              " appears in " +
+              c.count.toLocaleString() +
+              " of " +
+              book.rows.length.toLocaleString() +
+              " source rows"
+          )
+          .join(". ") + ". Some translations cover a range. Only available text is included."
+      );
+    if (book.notice) notices.push(book.notice);
+    if (Object.values(flags).some(Boolean) && book.parser) credits.push("Analysis · " + book.parser);
+    const blocks = [];
+    const extra = [];
+    const heading = (text, key) => blocks.push({ type: "heading", text, key });
+    const flow = layout === "sequence" || sources.length === 1;
+    function units(keys, separate) {
+      let section = "",
+        lastHeading = "";
+      let buffer = keys.map(() => []);
+      function flush() {
+        if (!buffer.some((x) => x.length)) return;
+        blocks.push({ type: "row", cells: buffer.map((col) => col.join(" ")), keys });
+        buffer = keys.map(() => []);
+      }
+      for (const r of rows) {
+        if (!keys.some((k) => r[k])) continue;
+        if (r.heading && r.heading !== lastHeading) {
+          flush();
+          heading(r.heading);
+        }
+        lastHeading = r.heading || "";
+        if (!continuous && r.section && r.section !== section) {
+          heading(r.section);
+          section = r.section;
+        }
+        if (continuous && (flow || layout === "parallel")) {
+          keys.forEach((k, i) => {
+            if (r[k]) buffer[i].push(clean(r[k]));
+          });
+        } else {
+          const ranges = unique(keys.map((k) => r[k] && r[k + "Range"]));
+          const note =
+            !continuous && (!separate || keys[0] === (greek ? "greek" : sources[0]))
+              ? annotations(r, flags)
+              : "";
+          blocks.push({
+            type: "row",
+            keys,
+            cells: keys.map((k) => r[k] || ""),
+            ref: continuous ? "" : unique([r.ref, ...ranges]).join("  ·  "),
+            id: !separate || keys[0] === sources[0] ? r.id : undefined,
+            note,
+            verification: hasAI && keys.some((k) => isAI(k) && r[k]) ? r.verification : "",
+            shared: keys.includes("human") && r.shared ? r.shared : undefined,
+            sourceNote: greek && keys.includes("greek") ? r.sourceNote : "",
+          });
+        }
+      }
+      flush();
+    }
+    if (flow) {
+      for (const k of sources) {
+        if (sources.length > 1) heading(titles[k], k);
+        units([k], true);
+      }
+    } else units(sources, false);
+    if (continuous && Object.values(flags).some(Boolean)) {
+      for (const r of rows) {
+        const note = annotations(r, flags);
+        if (note) extra.push({ type: "analysis", ref: r.ref || r.section, text: note });
+      }
+      if (extra.length) heading("Reading notes and analysis");
+    }
+    const byline = unique([book.author, book.subtitle]).join("  ·  ");
+    return {
+      title: book.title,
+      byline,
+      credits,
+      notices,
+      sources: selected,
+      totals,
+      layout,
+      continuous,
+      annotations: flags,
+      blocks: blocks.concat(extra),
+      description: [
+        sources.length > 1 ? layouts[layout] : "",
+        continuous ? "Continuous" : "By passage",
+        options.scope === "collection"
+          ? "Whole collection"
+          : options.scope === "work"
+            ? "Whole work"
+            : book.scopeLabel,
+      ]
+        .filter(Boolean)
+        .join("  ·  "),
+    };
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function button(text, onClick, cls = "ed-button") {
+    const btn = el("button", cls, text);
+    btn.type = "button";
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+  function render(doc, host, decorate) {
+    const page = el("div", "ed-page ed-" + doc.layout + (doc.continuous ? " ed-continuous" : ""));
+    const multi = doc.sources.length > 1;
+    const parallel = multi && doc.layout === "parallel";
+    page.style.setProperty("--ed-count", doc.sources.length);
+    if (doc.notices.length) page.append(el("div", "ed-notices", doc.notices.join(" ")));
+    const sheet = el("div", "ed-sheet");
+    if (parallel || !multi) {
+      const legend = el("div", "ed-labels ed-columns");
+      for (const c of doc.sources) legend.append(el("div", "ed-source ed-" + c.key, c.label));
+      sheet.append(legend);
+    }
+    let count = 0;
+    for (const item of doc.blocks) {
+      if (item.type === "heading") {
+        sheet.append(el("h3", "ed-heading ed-" + (item.key || "section"), item.text));
+        continue;
+      }
+      const row = el("article", "ed-unit");
+      if (item.id) row.id = item.id;
+      if (item.ref) row.append(el("div", "ed-ref", item.ref));
+      if (item.type === "analysis") {
+        row.append(el("div", "ed-analysis", item.text));
+      } else {
+        const body = el("div", parallel ? "ed-columns" : "ed-lines");
+        item.keys.forEach((k, i) => {
+          if (!item.cells[i] && !parallel) return;
+          const cell = el("div", "ed-cell ed-" + k);
+          if (multi && doc.layout === "interlinear") cell.append(el("span", "ed-source", titles[k]));
+          const text = el("div", "ed-text", item.cells[i] || "—");
+          text.lang = k === "greek" ? "grc" : "en";
+          cell.append(text);
+          if (k === "greek" && item.sourceNote) cell.append(el("div", "ed-ref", item.sourceNote));
+          if (isAI(k) && item.verification && !doc.continuous)
+            cell.append(
+              el(
+                "small",
+                "ed-alert",
+                item.verification === "mismatch" ? "Different source edition" : "Edition match unverified"
+              )
+            );
+          body.append(cell);
+        });
+        row.append(body);
+        if (item.note) row.append(el("div", "ed-analysis", item.note));
+        if (decorate && !doc.continuous) decorate(row, item, doc);
+      }
+      if (count++ > 8) row.classList.add("ed-later");
+      sheet.append(row);
+    }
+    page.append(sheet);
+    const foot = el("footer", "ed-credits");
+    for (const c of doc.credits) foot.append(el("div", "", c));
+    page.append(foot);
+    host.replaceChildren(page);
+  }
+
+  function mount(host, config) {
+    let book = config.book;
+    const scopeLabel = book.scopeLabel || "This section";
+    const prefs = { ...config.initial };
+    if (!Object.hasOwn(layouts, prefs.layout)) prefs.layout = "parallel";
+    if (!Object.hasOwn(formats, prefs.format)) prefs.format = "pdf";
+    prefs.continuous = prefs.continuous === true;
+    let availableTexts = available(book);
+    function resolveSources(src) {
+      const chosen = unique(Array.isArray(src) ? src : []).filter((k) => availableTexts.includes(k));
+      return chosen.length ? chosen : availableTexts.slice(0, 2);
+    }
+    let sources = resolveSources(prefs.sources);
+    let scope = "section";
+    const loaded = new Map();
+    let job = null,
+      worker = null,
+      doc;
+    const flags = config.archive ? { ...prefs.annotations } : {};
+    const app = el("div", "ed-reader");
+    const bar = el("div", "ed-bar");
+    const controls = el("div", "ed-controls");
+    const status = el("div", "ed-status");
+    status.setAttribute("role", "status");
+    const summary = el("div", "ed-summary");
+    const view = el("div", "ed-view");
+    const cancel = button("Cancel", () => {
+      stop();
+      status.textContent = "Cancelled.";
+    });
+    const stateRow = el("div", "ed-state");
+    stateRow.append(status, cancel);
+    cancel.hidden = true;
+    bar.append(controls, stateRow);
+    app.append(bar, summary, view);
+    host.replaceChildren(app);
+    function busy(value) {
+      controls.inert = value;
+      controls.setAttribute("aria-busy", String(value));
+      cancel.hidden = !value;
+    }
+    function stop() {
+      if (job) job.abort();
+      if (worker) worker.terminate();
+      worker = null;
+      job = null;
+      busy(false);
+    }
+    function failure(e) {
+      stop();
+      status.textContent = "Could not finish. " + (e.message || "Please try again.");
+    }
+    function group(name, cls = "") {
+      const n = el("div", "ed-group " + cls);
+      n.setAttribute("role", "group");
+      n.setAttribute("aria-label", name);
+      const choices = el("div", "ed-options");
+      n.append(el("span", "ed-caption", name), choices);
+      controls.append(n);
+      return choices;
+    }
+    function choose(g, text, active, click) {
+      const b = button(text, click);
+      b.setAttribute("aria-pressed", String(active));
+      g.append(b);
+      return b;
+    }
+    function changeScope(to) {
+      if (to === scope) return;
+      const apply = (value) => {
+        if (!value || !value.rows.length || !available(value).length)
+          throw Error("No text was returned for this work.");
+        scope = to;
+        book = value;
+        availableTexts = available(book);
+        sources = resolveSources(sources);
+        stop();
+        refresh();
+        config.onScope?.(scope, book);
+      };
+      if (to === "section") return apply(config.book);
+      if (loaded.has(to)) return apply(loaded.get(to));
+      const controller = new AbortController();
+      job = controller;
+      busy(true);
+      status.textContent = to === "collection" ? "Loading collection…" : "Loading whole work…";
+      const load = to === "collection" ? config.collection : config.whole;
+      Promise.resolve()
+        .then(() =>
+          load(controller.signal, (msg) => {
+            if (!controller.signal.aborted) status.textContent = msg;
+          })
+        )
+        .then((value) => {
+          if (!controller.signal.aborted) {
+            apply(value);
+            loaded.set(to, value);
+          }
+        })
+        .catch((e) => {
+          if (!controller.signal.aborted) failure(e);
+        });
+    }
+    function download() {
+      if (!doc) return;
+      const format = prefs.format;
+      const parts = [
+        book.author,
+        book.title,
+        scope !== "section" ? "whole" : book.subtitle || scopeLabel,
+        sources.join("-"),
+        sources.length > 1 ? prefs.layout : "",
+        prefs.continuous ? "continuous" : "passages",
+      ]
+        .filter(Boolean)
+        .map((s) =>
+          s
+            .replace(/[^\p{L}\p{M}\p{N}._-]+/gu, "-")
+            .replace(/^-+|-+$/g, "")
+            .slice(0, 52)
+        )
+        .join("_");
+      const encoder = new TextEncoder();
+      const chars = Array.from(parts);
+      while (encoder.encode(chars.join("")).length > 230) chars.pop();
+      const file = (chars.join("") || "reading") + "." + format;
+      busy(true);
+      status.textContent = "Preparing " + formats[format] + "…";
+      try {
+        worker = new Worker(new URL("writer.js", base));
+        worker.onerror = (e) =>
+          failure(
+            Error(
+              e.message || "The offline writer could not load. Use the hosted edition or a local web server."
+            )
+          );
+        worker.onmessage = ({ data }) => {
+          if (data.message) {
+            status.textContent = data.message;
+            return;
+          }
+          if (data.error) {
+            failure(Error(data.error));
+            return;
+          }
+          const url = URL.createObjectURL(data.blob);
+          const a = el("a");
+          a.href = url;
+          a.download = file;
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 120000);
+          stop();
+          status.textContent = "Download prepared · " + file;
+        };
+        worker.postMessage({ doc, format });
+      } catch (e) {
+        failure(e);
+      }
+    }
+    function refresh() {
+      const focus = document.activeElement?.dataset.edFocus;
+      status.textContent = "";
+      controls.replaceChildren();
+      if (config.whole) {
+        const g = group("Scope");
+        choose(g, scopeLabel, scope === "section", () => changeScope("section"));
+        choose(g, "Whole work", scope === "work", () => changeScope("work"));
+        if (config.collection)
+          choose(g, "Whole collection", scope === "collection", () => changeScope("collection"));
+      }
+      const tg = group("Texts", "ed-texts");
+      for (const k of [...sources, ...availableTexts.filter((k) => !sources.includes(k))]) {
+        const pos = sources.indexOf(k);
+        const wrap = el("div", "ed-chip");
+        const b = choose(wrap, titles[k], pos >= 0, () => {
+          if (pos >= 0) sources = sources.filter((v) => v !== k);
+          else sources = [...sources, k];
+          refresh();
+        });
+        b.dataset.edFocus = k;
+        b.disabled = pos >= 0 && sources.length === 1;
+        if (pos >= 0 && sources.length > 1) {
+          const badge = el("span", "ed-order", pos + 1);
+          badge.setAttribute("aria-hidden", "true");
+          b.prepend(badge);
+        }
+        if (pos > 0) {
+          const move = button(
+            "←",
+            () => {
+              [sources[pos - 1], sources[pos]] = [sources[pos], sources[pos - 1]];
+              refresh();
+            },
+            "ed-move"
+          );
+          move.title = "Move " + titles[k] + " earlier";
+          move.setAttribute("aria-label", move.title);
+          move.dataset.edFocus = "move-" + k;
+          wrap.append(move);
+        }
+        tg.append(wrap);
+      }
+      if (sources.length > 1) {
+        const lg = group("Layout");
+        for (const [k, text] of Object.entries(layouts)) {
+          const b = choose(lg, text, prefs.layout === k, () => {
+            prefs.layout = k;
+            refresh();
+          });
+          b.dataset.edFocus = k;
+          b.title = {
+            parallel: "Compare texts in columns",
+            interlinear: "Stack the selected texts at each passage",
+            sequence: "Read each selected text in full before the next",
+          }[k];
+        }
+      }
+      const flow = group("Reading");
+      choose(flow, "By passage", !prefs.continuous, () => {
+        prefs.continuous = false;
+        refresh();
+      }).dataset.edFocus = "refs";
+      choose(flow, "Continuous", prefs.continuous, () => {
+        prefs.continuous = true;
+        refresh();
+      }).dataset.edFocus = "flow";
+      if (config.archive) {
+        const ag = group("Analysis");
+        for (const [k, label] of Object.entries(analysisLabels)) {
+          const b = choose(ag, label, !!flags[k], () => {
+            flags[k] = !flags[k];
+            refresh();
+          });
+          b.dataset.edFocus = k;
+          if (k !== "notes" && !sources.includes("greek")) {
+            b.disabled = true;
+            b.setAttribute("aria-pressed", "false");
+          }
+        }
+      }
+      const out = group("File format", "ed-out");
+      const sel = el("select", "ed-select");
+      sel.setAttribute("aria-label", "File format");
+      for (const [k, name] of Object.entries(formats)) sel.add(new Option(name, k));
+      sel.value = prefs.format;
+      sel.onchange = () => {
+        prefs.format = sel.value;
+        remember();
+      };
+      const save = button("Download", download, "ed-download");
+      save.setAttribute("aria-label", "Download");
+      out.append(sel, save);
+      function remember() {
+        config.remember?.({ ...prefs, sources });
+      }
+      remember();
+      const activeFlags = sources.includes("greek") ? { ...flags } : { notes: !!flags.notes };
+      doc = compose(book, { ...prefs, sources, scope, annotations: activeFlags });
+      summary.textContent = [
+        scope !== "section" ? book.title : book.subtitle,
+        doc.description,
+        doc.sources.map((c) => c.label).join(prefs.layout === "sequence" ? " then " : " + "),
+      ]
+        .filter(Boolean)
+        .join("   ·   ");
+      render(doc, view, config.decorate);
+      config.changed?.(sources, scope, prefs);
+      if (focus)
+        Array.from(controls.querySelectorAll("[data-ed-focus]"))
+          .find((b) => b.dataset.edFocus === focus)
+          ?.focus({ preventScroll: true });
+    }
+    refresh();
+    if (config.startWhole && config.whole) changeScope("work");
+    return {
+      destroy() {
+        stop();
+        host.replaceChildren();
+      },
+      changeScope,
+    };
+  }
+  global.AegeanEditions = { mount, compose, available };
+})(window);
+
+/* Public Library adapter. The canonical section list is the work overview,
+   never the TOC window, current page number or an inferred sequence of refs. */
+(function () {
+  "use strict";
+  const api = window.AegeanEditions;
+  const get = (node, selector) => node.querySelector(selector)?.textContent.trim() || "";
+  const root = document.getElementById("reader-root");
+  const prefix = document.documentElement.dataset.rootPrefix || "";
+  // Previously built shards can be served with updated shared assets.
+  const oldNotice = document.querySelector(".edition-notice span");
+  if (oldNotice)
+    for (const n of oldNotice.childNodes) {
+      if (n.nodeType === Node.TEXT_NODE)
+        n.textContent = n.textContent.replace("and DOCX/PDF export", "and annotated downloads");
+    }
+  const search = document.querySelector("#wiki-search-input");
+  if (search) search.placeholder = "Search library… (/)";
+  const brand = document.querySelector(".brand-mark");
+  if (brand && brand.tagName !== "IMG") {
+    const img = new Image();
+    img.src = prefix + "assets/owl.png";
+    img.alt = "";
+    img.className = "brand-mark";
+    brand.replaceWith(img);
+  }
+  if (!document.querySelector('link[rel="icon"]')) {
+    const link = document.createElement("link");
+    link.rel = "icon";
+    link.href = prefix + "assets/owl.png";
+    document.head.append(link);
+  }
+  const firstLink = document.querySelector("#contents + ol > li > a");
+  if (firstLink && !root && document.querySelector(".infobox")) {
+    const start = document.querySelector(".wiki-article-grid .btn-accent");
+    if (start) {
+      const link = document.createElement("a");
+      link.href = firstLink.getAttribute("href") + "?scope=work";
+      link.textContent = "Read or download whole work";
+      link.className = "btn ed-whole-link";
+      start.after(link);
+    }
+  }
+  function readRows(sheet) {
+    const nodes = sheet.matches("article.passage-row")
+      ? [sheet]
+      : sheet.querySelectorAll("article.passage-row");
+    return Array.from(nodes, (node) => {
+      const label = get(node, ".tr-label-human"),
+        aiLabel = get(node, ".tr-label-ai");
+      const previous = node.previousElementSibling;
+      const variant = node.closest("details.card");
+      const verification = node.querySelector(".badge-verify-diff")
+        ? "mismatch"
+        : node.querySelector(".badge-verify-unchecked")
+          ? "unverified"
+          : "";
+      return {
+        id: node.id,
+        ref: get(node, ".passage-ref code") || get(node, ".passage-ref span").replace(/^#\s*/, ""),
+        greek: get(node, ".greek-text:not(.greek-unavailable)"),
+        human: get(node, ".tr-human .en-text"),
+        ai: get(node, ".tr-ai .en-text"),
+        humanRange:
+          node.querySelector(".tr-label-human")?.dataset.range ?? label.split(" · ").slice(1).join(" · "),
+        aiRange:
+          node.querySelector(".tr-label-ai")?.dataset.range ?? aiLabel.split(" · ").slice(2).join(" · "),
+        shared: get(node, ".card-sub.tr-human a"),
+        sourceNote: get(node, ".col-grc .card-sub"),
+        heading: previous?.matches(".source-heading")
+          ? previous.textContent.trim()
+          : variant && node === variant.querySelector("article")
+            ? get(variant, "summary")
+            : "",
+        verification,
+      };
+    });
+  }
+  function metaForPage() {
+    if (root.dataset.edition) return JSON.parse(root.dataset.edition);
+    return {
+      title: get(document, "h1 em") || get(document, "h1"),
+      author: get(document, "h1").split(" — ")[0],
+      edition: get(document, "h1 + .badge-row .badge"),
+      human: get(document, "h1 + .badge-row .badge-human"),
+      ai: get(root, ".ai-banner code"),
+    };
+  }
+  function toc(index) {
+    const entries = Array.from(index.querySelectorAll("#contents + ol > li"), (li) => {
+      const file = li.querySelector("a")?.getAttribute("href") || "";
+      const n = Number((get(li, ".card-sub").match(/\(([\d,]+) passages?/)?.[1] || "").replaceAll(",", ""));
+      if (!/^[\w.-]+\.html$/.test(file) || !n)
+        throw Error("Incomplete work contents. No partial file was created.");
+      return { file, n, title: get(li, "a") };
+    });
+    if (
+      entries.length !==
+        Number(
+          get(index, "#contents")
+            .match(/[\d,]+/)?.[0]
+            ?.replaceAll(",", "")
+        ) ||
+      new Set(entries.map((e) => e.file)).size !== entries.length
+    )
+      throw Error("Section list is incomplete.");
+    return entries;
+  }
+  async function page(file, signal) {
+    const response = await fetch(new URL(file, location.href), { signal, credentials: "same-origin" });
+    if (!response.ok) throw Error("Unable to load " + file + " (" + response.status + ").");
+    return new DOMParser().parseFromString(await response.text(), "text/html");
+  }
+  if (root) {
+    const sheet = root.querySelector(".passage-sheet");
+    const heading = document.querySelector("h1");
+    const sectionTitle = heading.lastChild;
+    const suffix = sectionTitle.textContent;
+    const meta = metaForPage();
+    const book = {
+      ...meta,
+      subtitle: get(document, ".breadcrumbs > span:last-child"),
+      scopeLabel: "This section",
+      url: location.origin + location.pathname,
+      rows: readRows(sheet),
+    };
+    if (!api.available(book).length) return;
+    const original = new Map(Array.from(sheet.querySelectorAll("article.passage-row"), (n) => [n.id, n]));
+    const file = decodeURIComponent(location.pathname.split("/").pop());
+    async function whole(signal, progress) {
+      const index = await page("index.html", signal);
+      const entries = toc(index);
+      if (!entries.some((e) => e.file === file)) throw Error("This page is outside the work contents.");
+      const info = Object.fromEntries(
+        Array.from(index.querySelectorAll(".infobox-table tr"), (n) => [get(n, "th"), get(n, "td")])
+      );
+      const output = new Array(entries.length);
+      let next = 0,
+        complete = 0;
+      async function load() {
+        while (next < entries.length) {
+          const i = next++,
+            entry = entries[i],
+            current = entry.file === file;
+          const source = current ? null : await page(entry.file, signal);
+          const element = source?.querySelector("#reader-root .passage-sheet");
+          const pageKey = source?.querySelector("#reader-root")?.dataset.edition;
+          if (
+            !current &&
+            (!element ||
+              get(source, "h1 em") !== meta.title.trim() ||
+              (pageKey && meta.identifier && JSON.parse(pageKey).identifier !== meta.identifier))
+          ) {
+            throw Error("Unexpected edition at " + entry.file + ". Reload and retry.");
+          }
+          const part = current ? book.rows : readRows(element);
+          if (part.length !== entry.n)
+            throw Error("Missing passages in " + entry.title + ". No partial file was created.");
+          output[i] = part.map((row, j) => ({
+            ...row,
+            section: entry.title,
+            id: current ? row.id : "ed-" + i + "-" + j,
+          }));
+          progress("Loading whole work · " + ++complete + " of " + entries.length + " sections");
+        }
+      }
+      await Promise.all(Array.from({ length: Math.min(4, entries.length) }, load));
+      return {
+        ...book,
+        rows: output.flat(),
+        subtitle: "",
+        url: new URL("index.html", location.href).href,
+        edition: info["Greek Edition Credit"] || info["Edition License"] || book.edition,
+        human: book.human && root.dataset.edition ? book.human : info["Human Translation"] || book.human,
+        ai: info["AI Draft Model"] || book.ai,
+        identifier: book.identifier || info["Edition Source"] || info["Catalog ID"],
+      };
+    }
+    const host = document.createElement("div");
+    root.querySelector(".reader-toolbar")?.remove();
+    const banner = root.querySelector(".ai-banner");
+    if (banner) banner.hidden = true;
+    root.classList.remove(
+      "reader-mode-human",
+      "reader-mode-ai",
+      "reader-greek-only",
+      "reader-translation-only"
+    );
+    sheet.replaceWith(host);
+    const key = "agl:reading:" + new URL(".", location.href).pathname;
+    let initial;
+    try {
+      initial = JSON.parse(sessionStorage.getItem(key) || "null");
+    } catch {}
+    function decorate(row, item) {
+      const src = original.get(item.id);
+      if (!src) return;
+      if (item.keys.includes("greek")) {
+        const details = src.querySelector("details.study-notes");
+        if (details) row.append(details.cloneNode(true));
+      }
+      if (item.keys.includes("ai")) {
+        const report = src.querySelector("a.ai-report-link");
+        if (report) {
+          const link = report.cloneNode(true);
+          link.dataset.greek = get(src, ".greek-text");
+          link.dataset.english = get(src, ".tr-ai .en-text");
+          row.append(link);
+        }
+      }
+      if (item.shared && item.keys.includes("human")) {
+        const shared = src.querySelector(".card-sub.tr-human");
+        if (shared) row.append(shared.cloneNode(true));
+      }
+    }
+    api.mount(host, {
+      book,
+      whole,
+      initial,
+      decorate,
+      startWhole: new URLSearchParams(location.search).get("scope") === "work",
+      remember(value) {
+        try {
+          sessionStorage.setItem(key, JSON.stringify(value));
+        } catch {}
+      },
+      onScope(scope) {
+        const full = scope === "work";
+        sectionTitle.textContent = full ? "" : suffix;
+        const active = root.querySelector(".toc-list .current, .toc-list .ed-current-section");
+        if (active) {
+          active.classList.toggle("current", !full);
+          active.classList.toggle("ed-current-section", full);
+        }
+        root.querySelectorAll(".chapter-nav,.chapter-nav ~ section").forEach((n) => {
+          n.hidden = full;
+        });
+        const crumb = document.querySelector(".breadcrumbs > span:last-child");
+        if (crumb) crumb.textContent = full ? "Whole work" : book.subtitle;
+        const url = new URL(location.href);
+        if (full) url.searchParams.set("scope", "work");
+        else url.searchParams.delete("scope");
+        history.replaceState(history.state, "", url);
+      },
+    });
+  }
+  // Each documentary papyrus is its own work, even on a multi-item catalogue page.
+  const papyri = document.getElementById("papyri-sheet");
+  if (papyri)
+    for (const node of papyri.querySelectorAll("article.passage-row")) {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "btn";
+      toggle.textContent = "Read & download";
+      node.querySelector(".passage-ref").append(" ", toggle);
+      toggle.addEventListener("click", () => {
+        const modal = document.createElement("dialog");
+        modal.className = "ed-dialog";
+        const bar = document.createElement("div");
+        bar.className = "ed-dialog-head";
+        const title = document.createElement("h2");
+        title.textContent = get(node, ".passage-ref strong");
+        const close = document.createElement("button");
+        close.className = "ed-button";
+        close.textContent = "Close";
+        close.onclick = () => modal.close();
+        bar.append(title, close);
+        const content = document.createElement("div");
+        content.className = "ed-dialog-body";
+        modal.append(bar, content);
+        document.body.append(modal);
+        const rows = readRows(node);
+        rows[0].humanRange = ""; // Papyrus labels include translator and license, not a span.
+        const reader = api.mount(content, {
+          book: {
+            title: title.textContent,
+            identifier: rows[0].ref,
+            rows,
+            scopeLabel: "Whole document",
+            url: location.origin + location.pathname + "#" + node.id,
+            edition: "Papyri.info · DDbDP",
+            human: [get(node, ".tr-label-human"), get(node, ".tr-human .card-sub")]
+              .filter(Boolean)
+              .join(" · "),
+            ai: get(node, ".tr-label-ai"),
+          },
+        });
+        modal.onclose = () => {
+          reader.destroy();
+          modal.remove();
+        };
+        modal.showModal();
+      });
+    }
 })();

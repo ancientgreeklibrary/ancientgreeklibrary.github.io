@@ -3,14 +3,24 @@
   "excluded_files": [
     "checksums.json"
   ],
-  "file_count": 53411,
+  "file_count": 53421,
   "files": {
     ".aegean-library-generated": "94324c389cd037da3e0b97740f9e83a243e03ccbad10e2d8881241631cdee7e7",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "about/index.html": "fb3ff14a55402c1d21280171f9d80b0552577789f7bdf86edd382cdf8d388e5e",
+    "about/index.html": "eca7cb54af887c80b67f5b538ab1cdd1c2300e9e8ec46c4c4cc3c4750b4036f7",
+    "assets/editions/docx.js": "d697f029fb5e4372d5000e68c989722b682c473f7356653ecd5c6de86b19c85b",
+    "assets/editions/pdf.js": "49442d153fbc1b0cf20259620c0051d3dc91519f16a7ea0c874b4692482ffd77",
+    "assets/editions/vendor/DejaVu-LICENSE.txt": "e81d9dced49fea2a7d576cbea283873de58563c5d488f954deb282843c3ea79c",
+    "assets/editions/vendor/DejaVuSerif.ttf": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+    "assets/editions/vendor/PDFKit-LICENSE.txt": "5f0d5197d2b5d91f41de43143b0be42fb55515bc2b894f2a9b62de9f7056c0f8",
+    "assets/editions/vendor/fflate-LICENSE.txt": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243",
+    "assets/editions/vendor/fflate.js": "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf",
+    "assets/editions/vendor/pdfkit.js": "d0c22e321d20fa3493c4e94721f4f949f2d35a26f2bd44233b92470ccf79fa57",
+    "assets/editions/writer.js": "c202b027087526cd8718e455d7b6ceda9740682fb6eea1241e4b977407c25559",
+    "assets/owl.png": "1e89638dd9be7718237f7ec67a49aaa5d520be1b07bc38e9da48becde2b54ff2",
     "assets/search-index.js": "c46f4483326ba2721f8042253de42ee77e9c99c341d384ff7e0b99cababf4f1f",
-    "assets/wiki.css": "3da1d14c47725a8100c81a31a78011cac21aeebea72e312f4ead0c61af0c66ba",
-    "assets/wiki.js": "e95646fd7d2af0b46e39e5c884876d1a58134bc9de58269a41103011caf0ac77",
+    "assets/wiki.css": "fffcd26a25890f639d22339f2f6ad3bb6bb33d1caa42602d63d1f522ffd2c2e3",
+    "assets/wiki.js": "cd0e6937d0132f73a97f4d4662b73c59b0725054eecae80ed2e80e64e2ff6965",
     "authors/index.html": "9ff2a381c86380dd406dc8f75aa0d1473610a6a82b3fa90bddfc6f006acd6864",
     "bible/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "bible/1chr/1chr-1.html": "3a94fa1346297ec012c8694c52635599c3a752e27aaa441f1fbf3d769f644715",
@@ -1648,7 +1658,7 @@
     "bible/zeph/zeph-1.html": "059409dcfc21113e1b98968358f07ecfe32fd92272ecadff82e90908235caaf4",
     "bible/zeph/zeph-2.html": "738617cb13e501bea5f6be0372ee3fb3e644b831f06d0fc273a145c033d1752e",
     "bible/zeph/zeph-3.html": "3ff23b7996b3e13a915892112f36f176ddb1dd2cbf116f5fbe3e7b5fca98c025",
-    "build_receipt.json": "bc5dd1e1af9f572e88b4f1e51b7e52da2baf0737958fdb33d0f28166bf2e47bb",
+    "build_receipt.json": "a3d8c6fd91c0a1adff9fc18f5ef9d3d9b25aa4e2a4d3384029c3272c7ac39f67",
     "byzantine/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "byzantine/README.md": "7d11669016dd4a35475cbd94ff574298bb62164aba2e96c102c2b5ebf23b42bc",
     "byzantine/byz-apokopos-bergadi/index.html": "0d91fbe8e3406c03e94e9c498b79adbf2f185b5ef6121a276a75d29e34a285a5",
@@ -30010,7 +30020,7 @@
     "imperial/tlg7000-tlg001/book-9-part-9.html": "4a81390b081976827d763f0bfa9dcb194888df0ab10e75d3886b2069384bee3d",
     "imperial/tlg7000-tlg001/index.html": "137ee3eecd6d53a676c33a084f0c685d51766872d23ed6398d800f6471954870",
     "imperial/tlg7000-tlg001/toc.js": "082feb59850d2619e91cfd3aec0033d0a28be4f54b23ecba208604521e750106",
-    "index.html": "86354806fcc88042d233f9d8510daaccd8a1909016168c7bdbe9ae96b0df6322",
+    "index.html": "c6137473fc333efffffd75b15c6bfc665485c1c4c87bb69625b11304763d2469",
     "inscriptions/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "inscriptions/README.md": "ecfe0552f54bdca29812ad95cb597c6cc25fb35af0c4da45ab656344dd9afcb0",
     "inscriptions/index.html": "a78ec6e2d18ee021c8012a4a738f5ee96bbe0b8321ebcb6894f9b96a3ae2bec0",
@@ -53415,6 +53425,6 @@
     "robots.txt": "ca245edb376611efd6af337f430e6550cf1e98e665e76060bf686054fa2d4e04",
     "sitemap-hub.xml": "f6a730acc2ea444b03bf4329d2879daf409df7f913ff3920e408199d4e256c0e",
     "sitemap.xml": "0eb7be7a2aca8e8039b2ba3f826c5171c44c61a78460caf9ac6cb9ee5bdfc65a",
-    "works/index.html": "33aa6008f9301be55666d9357641be20abe1c8a02fb6b6e4565c1c22a4d7edbc"
+    "works/index.html": "0f925a6652986f6d2617db99a1ee1c36d7a2eb313862dcb144d82b43e9ffad5c"
   }
 }
