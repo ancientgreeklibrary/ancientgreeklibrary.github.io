@@ -1,12 +1,12 @@
 {
   "receipt_schema_version": 2,
-  "generator_git_rev": "c992150560fe284adf19c90b673b5a4912e8be37",
+  "generator_git_rev": "b3f987cef5486751ab98000eed91059db2f9defd",
   "python_version": "3.12.16",
   "pyaegean_version": "0.85.3",
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-28T22:19:09Z",
+  "generated_at_utc": "2026-12-28T23:09:02Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -14,41 +14,41 @@
       "bytes": 159387648
     },
     "taxonomy_db": {
-      "sha256": "e54adbfba6643eeac61d61ac54fa08cf20d0140df35969a9f4ad23ec99b6b472",
-      "bytes": 4919296
+      "sha256": "0f05a1b5650780b3f2a4acb113dd7233484882a8f8b1717e5902efb611d4b95b",
+      "bytes": 4923392
     },
     "ai_translations_db": {
       "sha256": "32b6faeae513f70f1fc3905a8cfc0807cb564c43b650d0913ee6c302be20e6a1",
       "bytes": 77004800
     },
     "extra_corpora_db": {
-      "sha256": "c5e3e92f9a1d4527ecae79fbcc24d3dfee362e04c203cdf05ec0109cda1dee06",
-      "bytes": 229355520
+      "sha256": "db7951fe9579075e9f37bcb6c9c0e79e39b376aa609d47d6513b26273f37e7f0",
+      "bytes": 230207488
     },
     "human_translations_db": {
-      "sha256": "6b4fd95d31596b02229a3e5ce10c459a5874d028d5742a46c1189a07f3298ced",
-      "bytes": 100712448
+      "sha256": "5e770ec7f2dd2c68213cfbdccf1c85fcb80ab1996a467063685a4e730a1bc436",
+      "bytes": 100741120
     }
   },
-  "works_count": 4479,
-  "all_literary_and_biblical_editions": 4479,
-  "html_editions": 4479,
-  "html_human_only": 1211,
+  "works_count": 4489,
+  "all_literary_and_biblical_editions": 4489,
+  "html_editions": 4489,
+  "html_human_only": 1218,
   "html_ai_only": 36,
   "html_both": 66,
-  "html_neither": 3166,
-  "translated_works_count": 1313,
+  "html_neither": 3169,
+  "translated_works_count": 1320,
   "compressed_greek_only_editions": 0,
-  "greek_only_editions": 3166,
-  "greek_only_works_count": 3166,
+  "greek_only_editions": 3169,
+  "greek_only_works_count": 3169,
   "same_passage_overlap_works": 66,
   "same_passage_overlap_blocks": 16997,
   "both_semantics_note": "html_both counts editions where both human and AI translations appear somewhere in the work; same_passage_overlap_works and same_passage_overlap_blocks count overlap on identical references.",
-  "sections_count": 48083,
-  "passages_rendered": 2061423,
-  "human_passages_rendered": 152135,
+  "sections_count": 48155,
+  "passages_rendered": 2061859,
+  "human_passages_rendered": 152199,
   "ai_passages_rendered": 62300,
-  "greek_only_passages": 1530930,
+  "greek_only_passages": 1531302,
   "papyri": {
     "total": 8168,
     "hgv": 5314,
@@ -495,9 +495,9 @@
     ]
   },
   "edition_identity": {
-    "total_editions": 4479,
-    "unique_edition_keys": 4479,
-    "unique_slugs": 4479,
+    "total_editions": 4489,
+    "unique_edition_keys": 4489,
+    "unique_slugs": 4489,
     "colliding_tlg_groups": {
       "tlg1270.tlg001": [
         {
@@ -580,7 +580,7 @@
         }
       ]
     },
-    "author_anchors_count": 1787,
+    "author_anchors_count": 1793,
     "author_anchor_collisions_resolved": 177
   },
   "licenses": {
@@ -639,11 +639,11 @@
   ],
   "commentators_pages": 48,
   "category_pages": 110,
-  "search_index_entries": 6526,
-  "html_pages": 53197,
-  "total_files": 54137,
-  "total_bytes": 2236620229,
-  "total_mib": 2133.01,
+  "search_index_entries": 6542,
+  "html_pages": 53279,
+  "total_files": 54220,
+  "total_bytes": 2237939798,
+  "total_mib": 2134.27,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -652,48 +652,48 @@
   "org_shards": {
     "hub": {
       "files": 839,
-      "bytes": 51521242,
-      "mib": 49.13,
+      "bytes": 51543350,
+      "mib": 49.16,
       "largest_file": "works/index.html",
-      "largest_file_kib": 2157.3,
+      "largest_file_kib": 2164.3,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
-      "files": 9865,
-      "bytes": 394085785,
-      "mib": 375.83,
+      "files": 9867,
+      "bytes": 394138580,
+      "mib": 375.88,
       "largest_file": "classical/dclp-varia-1/part-2.html",
       "largest_file_kib": 1776.8,
       "within_github_pages_1gb_limit": true
     },
     "imperial": {
-      "files": 12179,
-      "bytes": 450782589,
-      "mib": 429.9,
+      "files": 12180,
+      "bytes": 450885751,
+      "mib": 430.0,
       "largest_file": "imperial/tlg0732-tlg005/part-2.html",
       "largest_file_kib": 1424.9,
       "within_github_pages_1gb_limit": true
     },
     "late-antique": {
-      "files": 8816,
-      "bytes": 328732702,
-      "mib": 313.5,
+      "files": 8882,
+      "bytes": 329742719,
+      "mib": 314.47,
       "largest_file": "late-antique/tlg4036-tlg001/book-2.html",
       "largest_file_kib": 1122.2,
       "within_github_pages_1gb_limit": true
     },
     "patristics-early": {
-      "files": 5223,
-      "bytes": 177564342,
-      "mib": 169.34,
+      "files": 5225,
+      "bytes": 177581440,
+      "mib": 169.35,
       "largest_file": "patristics-early/tlg2040-tlg004/part-3.html",
       "largest_file_kib": 1301.3,
       "within_github_pages_1gb_limit": true
     },
     "patristics-late": {
-      "files": 8873,
-      "bytes": 380909106,
-      "mib": 363.26,
+      "files": 8885,
+      "bytes": 381023495,
+      "mib": 363.37,
       "largest_file": "patristics-late/tlg4090-tlg108/part-1.html",
       "largest_file_kib": 1579.4,
       "within_github_pages_1gb_limit": true
