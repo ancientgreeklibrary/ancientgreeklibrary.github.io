@@ -86,7 +86,9 @@ async function writePDF(d) {
     y += 4;
   }
   function next() {
-    pdf.addPage({ size: "A4", layout: wide ? "landscape" : "portrait", margin: 0 });
+    // Give large synopses the same minimum readable column width as a three-way PDF.
+    const size = wide && d.sources.length > 4 ? [595.28, 44 * 2 + 198 * d.sources.length] : "A4";
+    pdf.addPage({ size, layout: wide ? "landscape" : "portrait", margin: 0 });
     page++;
     width = pdf.page.width - left * 2;
     bottom = pdf.page.height - 54;

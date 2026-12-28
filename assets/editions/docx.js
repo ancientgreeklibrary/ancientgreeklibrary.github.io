@@ -4,7 +4,7 @@ function writeDocx(d) {
   const rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
   const packageRel = "http://schemas.openxmlformats.org/package/2006/relationships";
   const wide = parallel(d) && d.sources.length > 2;
-  const width = wide ? 16838 : 11906,
+  const width = wide ? Math.min(31680, Math.max(16838, 2380 * d.sources.length + 2160)) : 11906,
     height = wide ? 11906 : 16838;
   const colWidth = Math.floor((width - 2160) / d.sources.length);
   const defs = [

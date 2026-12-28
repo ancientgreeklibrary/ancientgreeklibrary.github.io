@@ -433,6 +433,129 @@
   }
 })();
 
+/* English editions have a separate identity from their Greek host. Fetch the
+   small catalog once, then only the editions actually requested by the reader. */
+(function (global) {
+  "use strict";
+  const script = document.currentScript?.src || location.href;
+  const base = new URL(
+    new URL(script).pathname.endsWith("/wiki.js") ? "editions/translations/" : "translations/",
+    script
+  );
+  const allowed = ["Public domain", "CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0"];
+  let pending;
+  function catalog() {
+    if (!pending)
+      pending = fetch(new URL("catalog.json", base))
+        .then(async (r) => {
+          if (!r.ok) throw Error("English editions catalog unavailable.");
+          const data = await r.json();
+          if (data.schema !== 1 || Object.values(data.editions).some((v) => !allowed.includes(v.license)))
+            throw Error("Unrecognized English editions catalog.");
+          return data;
+        })
+        .catch((e) => {
+          pending = null;
+          throw e;
+        });
+    return pending;
+  }
+  function find(data, path) {
+    return Object.keys(data.works).find((id) => path.endsWith("/" + data.works[id].path + "/"));
+  }
+  function keys(work) {
+    return [work.primary, ...Object.keys(work.editions)];
+  }
+  function description(meta) {
+    return meta.label + " · " + meta.title + " · " + meta.license;
+  }
+  async function open(config) {
+    const data = await catalog();
+    const id = config.englishWork || find(data, config.englishPath || "");
+    if (!id || !Object.hasOwn(data.works, id)) return;
+    const work = data.works[id];
+    const files = new Map();
+    const choices = keys(work).map((key) => ({
+      ...data.editions[key],
+      id: key,
+      key: key === work.primary ? "human" : key,
+    }));
+    async function load(key, signal) {
+      if (key === "human" || files.has(key)) return;
+      if (!Object.hasOwn(work.editions, key)) throw Error("Unknown English edition.");
+      const info = work.editions[key];
+      const response = await fetch(new URL(id + "/" + key + ".json", base), { signal });
+      if (!response.ok) throw Error("The selected English edition could not be loaded.");
+      const bytes = await response.arrayBuffer();
+      const hash = await crypto.subtle.digest("SHA-256", bytes);
+      const hex = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
+      if (hex !== info.sha256) throw Error("English text failed verification. Reload before retrying.");
+      const record = JSON.parse(new TextDecoder().decode(bytes));
+      if (record.work !== id || record.edition !== key || Object.keys(record.by_ref).length !== info.count)
+        throw Error("Unexpected English edition. Reload before retrying.");
+      signal.throwIfAborted();
+      files.set(key, record);
+    }
+    // Always derive the view from the unmodified page. The complete-work cache
+    // must never inherit a choice, an extra row, or a correction twice.
+    function apply(input, scope, selected) {
+      const rows = [];
+      const labels = {},
+        credits = {},
+        witnesses = {};
+      const active = choices.filter(
+        (c) => selected.includes(c.key) && files.has(c.key) && (!c.wholeOnly || scope === "work")
+      );
+      if (scope === "work" && active.length) {
+        const refs = input.rows.map((r) => r.ref);
+        const available = new Set(refs);
+        for (const c of active) {
+          const file = files.get(c.key);
+          if (
+            available.size !== work.rows ||
+            available.size !== refs.length ||
+            [...Object.keys(file.by_ref), ...Object.keys(file.after)].some((k) => !available.has(k))
+          ) {
+            throw Error(
+              "Greek references differ from the verified translation. No partial download was created."
+            );
+          }
+        }
+      }
+      for (const c of choices) {
+        labels[c.key] = c.label;
+        credits[c.key] = [c.title, c.license, c.url, c.terms, c.detail].filter(Boolean).join(" · ");
+        witnesses[c.key] = c;
+        if (c.key === "human" && input.human && !input.human.includes(c.title))
+          credits.human += " · " + input.human;
+      }
+      for (const original of input.rows) {
+        const row = { ...original };
+        const fix = work.primary === "web" && data.corrections[row.ref];
+        if (fix) {
+          row.human = fix.text;
+          row.humanRange = fix.range;
+        }
+        const extra = new Map();
+        for (const c of active) {
+          const file = files.get(c.key);
+          row[c.key] = file.by_ref[row.ref] || "";
+          row[c.key + "Range"] = file.range_labels[row.ref] || "";
+          for (const [ref, value] of Object.entries(file.after[row.ref] || {})) {
+            if (!extra.has(ref))
+              extra.set(ref, { ref: ref + " · English only", section: row.section, englishOnly: true });
+            extra.get(ref)[c.key] = value;
+          }
+        }
+        rows.push(row, ...extra.values());
+      }
+      return { ...input, labels, credits, witnesses, rows };
+    }
+    return { choices, load, apply, primary: work.primary };
+  }
+  global.AegeanEnglish = { catalog, find, keys, description, open };
+})(window);
+
 /* Shared by the static Library and the Archive. No dependencies at reading time. */
 (function (global) {
   "use strict";
@@ -462,7 +585,11 @@
     notes: "Study notes",
   };
   const unique = (values) => Array.from(new Set(values.filter(Boolean)));
-  const available = (book) => Object.keys(titles).filter((k) => book.rows.some((r) => r[k]?.trim()));
+  const available = (book) =>
+    unique([...Object.keys(titles), ...Object.keys(book.witnesses || {})]).filter((k) =>
+      book.rows.some((r) => r[k]?.trim())
+    );
+  const label = (book, k) => book.labels?.[k] || titles[k];
   const isAI = (k) => k === "ai" || k === "traditional";
   const clean = (text) => String(text || "").trim();
   function annotations(row, flags) {
@@ -502,19 +629,31 @@
     ) {
       throw Error("Choose at least one available text and a reading layout.");
     }
-    const selected = sources.map((key) => ({ key, label: titles[key] }));
+    const selected = sources.map((key) => ({
+      key,
+      label: label(book, key),
+      ...(book.witnesses?.[key] ? { edition: book.witnesses[key] } : {}),
+    }));
     const greek = sources.includes("greek");
     const hasAI = sources.some(isAI);
     const rows = book.rows.filter((r) => sources.some((k) => r[k]));
     const credits = unique([
       book.edition,
       book.identifier,
-      sources.includes("human") && book.human,
+      sources.includes("human") && !book.credits?.human && book.human,
+      ...sources.map((k) => book.credits?.[k]),
       hasAI && book.ai,
       ...(greek ? rows.map((r) => r.sourceNote) : []),
       book.url,
     ]);
     const notices = [];
+    if (rows.some((r) => r.englishOnly))
+      notices.push("English-only verses retain their source order and have no separate Greek row.");
+    const coarse = selected.find((c) => c.edition?.wholeOnly);
+    if (coarse)
+      notices.push(
+        coarse.label + " is aligned by complete book or dialogue. Finer passage boundaries are unavailable."
+      );
     if (flags.syntax && greek) {
       const some = rows.some((r) => r.tokens?.some((t) => t.relation || t.deprel));
       if (!some)
@@ -547,7 +686,7 @@
       }
     }
     const totals = selected.map((c) => ({ ...c, count: rows.filter((r) => r[c.key]).length }));
-    const gaps = totals.filter((c) => c.count < book.rows.length);
+    const gaps = totals.filter((c) => !c.edition?.wholeOnly && c.count < book.rows.length);
     if (gaps.length)
       notices.push(
         gaps
@@ -568,6 +707,34 @@
     const extra = [];
     const heading = (text, key) => blocks.push({ type: "heading", text, key });
     const flow = layout === "sequence" || sources.length === 1;
+    // Prose translations without Stephanus or line numbers must never look
+    // like a translation of the first sentence. Compare complete ranges.
+    function grouped(keys) {
+      if (!coarse || !keys.includes(coarse.key) || (continuous && layout !== "interlinear")) return rows;
+      const groups = [];
+      for (const row of rows) {
+        if (row[coarse.key]) groups.push([]);
+        if (!groups.length) throw Error("Missing opening English range.");
+        groups.at(-1).push(row);
+      }
+      return groups.map((group) => {
+        const first = group[0];
+        const unit = {
+          ref: first[coarse.key + "Range"] || first.ref,
+          id: first.id,
+          group,
+          verification: group.some((r) => r.verification === "mismatch")
+            ? "mismatch"
+            : group.find((r) => r.verification)?.verification,
+        };
+        for (const key of keys)
+          unit[key] = group
+            .map((r) => r[key])
+            .filter(Boolean)
+            .join(" ");
+        return unit;
+      });
+    }
     function units(keys, separate) {
       let section = "",
         lastHeading = "";
@@ -577,7 +744,7 @@
         blocks.push({ type: "row", cells: buffer.map((col) => col.join(" ")), keys });
         buffer = keys.map(() => []);
       }
-      for (const r of rows) {
+      for (const r of grouped(keys)) {
         if (!keys.some((k) => r[k])) continue;
         if (r.heading && r.heading !== lastHeading) {
           flush();
@@ -596,7 +763,15 @@
           const ranges = unique(keys.map((k) => r[k] && r[k + "Range"]));
           const note =
             !continuous && (!separate || keys[0] === (greek ? "greek" : sources[0]))
-              ? annotations(r, flags)
+              ? r.group
+                ? r.group
+                    .map((item) => {
+                      const s = annotations(item, flags);
+                      return s ? item.ref + "  " + s : "";
+                    })
+                    .filter(Boolean)
+                    .join("\n")
+                : annotations(r, flags)
               : "";
           blocks.push({
             type: "row",
@@ -615,7 +790,7 @@
     }
     if (flow) {
       for (const k of sources) {
-        if (sources.length > 1) heading(titles[k], k);
+        if (sources.length > 1) heading(label(book, k), k);
         units([k], true);
       }
     } else units(sources, false);
@@ -692,7 +867,8 @@
         item.keys.forEach((k, i) => {
           if (!item.cells[i] && !parallel) return;
           const cell = el("div", "ed-cell ed-" + k);
-          if (multi && doc.layout === "interlinear") cell.append(el("span", "ed-source", titles[k]));
+          if (multi && doc.layout === "interlinear")
+            cell.append(el("span", "ed-source", doc.sources.find((s) => s.key === k).label));
           const text = el("div", "ed-text", item.cells[i] || "—");
           text.lang = k === "greek" ? "grc" : "en";
           cell.append(text);
@@ -722,7 +898,13 @@
   }
 
   function mount(host, config) {
-    let book = config.book;
+    let original = config.book,
+      book = original,
+      wholeSelection;
+    let editions,
+      disposed = false,
+      license = "",
+      booting = true;
     const scopeLabel = book.scopeLabel || "This section";
     const prefs = { ...config.initial };
     if (!Object.hasOwn(layouts, prefs.layout)) prefs.layout = "parallel";
@@ -748,7 +930,9 @@
     const summary = el("div", "ed-summary");
     const view = el("div", "ed-view");
     const cancel = button("Cancel", () => {
+      wholeSelection = undefined;
       stop();
+      refresh();
       status.textContent = "Cancelled.";
     });
     const stateRow = el("div", "ed-state");
@@ -770,7 +954,9 @@
       busy(false);
     }
     function failure(e) {
+      wholeSelection = undefined;
       stop();
+      if (doc) refresh();
       status.textContent = "Could not finish. " + (e.message || "Please try again.");
     }
     function group(name, cls = "") {
@@ -788,17 +974,114 @@
       g.append(b);
       return b;
     }
+    function project(value, target, requested) {
+      return editions ? editions.apply(value, target, requested) : value;
+    }
+    async function selectTexts(requested, after) {
+      const controller = new AbortController();
+      job = controller;
+      busy(true);
+      status.textContent = "Loading English text…";
+      try {
+        const keys = requested.filter((k) => editions.choices.some((c) => c.key === k));
+        await Promise.all(keys.map((k) => editions.load(k, controller.signal)));
+        if (disposed || controller.signal.aborted) return;
+        if (scope !== "work" && editions.choices.some((c) => c.wholeOnly && requested.includes(c.key))) {
+          wholeSelection = requested;
+          stop();
+          changeScope("work");
+          return;
+        }
+        const result = project(original, scope, requested);
+        const next = available(result);
+        if (keys.some((k) => !next.includes(k)))
+          throw Error("No aligned text for this selection. Try Whole work.");
+        book = result;
+        availableTexts = next;
+        sources = resolveSources(requested);
+        stop();
+        refresh();
+        after?.();
+      } catch (e) {
+        if (!controller.signal.aborted) failure(e);
+      }
+    }
+    function editionControls() {
+      const groupBox = group("English editions", "ed-versions");
+      const choices = editions.choices;
+      const active = sources.map((k) => choices.find((c) => c.key === k)).filter(Boolean);
+      const first = active[0]?.key;
+      function select(name, callback) {
+        const s = el("select", "ed-version");
+        s.setAttribute("aria-label", name);
+        s.dataset.edFocus = name;
+        s.addEventListener("change", () => callback(s.value));
+        groupBox.append(s);
+        return s;
+      }
+      const filter = select("Filter editions by license", (value) => {
+        license = value;
+        refresh();
+      });
+      filter.add(new Option("All licenses", ""));
+      for (const lic of unique(choices.map((c) => c.license))) filter.add(new Option(lic, lic));
+      filter.value = license;
+      function menu(add) {
+        const s = select(add ? "Add English comparison" : "English translation", (key) => {
+          if (!key) return;
+          const next = add || !first ? [...sources, key] : sources.map((k) => (k === first ? key : k));
+          selectTexts(next);
+        });
+        s.add(new Option(add ? "+ Compare another" : "Choose a translation", ""));
+        for (const c of choices) {
+          const selected = first === c.key && !add;
+          if (!selected && ((license && c.license !== license) || sources.includes(c.key))) continue;
+          const option = new Option(
+            global.AegeanEnglish.description(c) + (c.wholeOnly ? " · Whole work" : ""),
+            c.key
+          );
+          option.disabled = !!c.wholeOnly && !config.whole;
+          s.add(option);
+          if (selected) s.value = c.key;
+        }
+        s.disabled = s.options.length === 1;
+      }
+      menu(false);
+      if (first) menu(true);
+      if (scope !== "work" && choices.some((c) => c.wholeOnly))
+        groupBox.append(el("span", "ed-edition-note", "Choose Whole work for book or dialogue comparisons."));
+      const detail = el("div", "ed-edition-note");
+      for (const c of active) {
+        const link = el("a", "", c.title + " · " + c.license);
+        link.href = c.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = c.detail || "Translation source";
+        if (detail.childElementCount) detail.append("  /  ");
+        detail.append(link);
+      }
+      groupBox.append(detail);
+    }
     function changeScope(to) {
       if (to === scope) return;
       const apply = (value) => {
         if (!value || !value.rows.length || !available(value).length)
           throw Error("No text was returned for this work.");
+        const selection = (to === "work" && wholeSelection) || sources;
+        wholeSelection = undefined;
+        const next = project(value, to, selection);
+        const dropped = sources.filter((k) => book.witnesses?.[k] && !available(next).includes(k));
         scope = to;
-        book = value;
+        original = value;
+        book = next;
         availableTexts = available(book);
-        sources = resolveSources(sources);
+        sources = resolveSources(selection);
         stop();
         refresh();
+        if (dropped.length)
+          status.textContent =
+            dropped.map((k) => label(book, k)).join(", ") +
+            " unavailable in this scope. Check selected texts.";
         config.onScope?.(scope, book);
       };
       if (to === "section") return apply(config.book);
@@ -831,7 +1114,7 @@
         book.author,
         book.title,
         scope !== "section" ? "whole" : book.subtitle || scopeLabel,
-        sources.join("-"),
+        sources.map((k) => book.witnesses?.[k]?.id || k).join("-"),
         sources.length > 1 ? prefs.layout : "",
         prefs.continuous ? "continuous" : "passages",
       ]
@@ -897,9 +1180,13 @@
       for (const k of [...sources, ...availableTexts.filter((k) => !sources.includes(k))]) {
         const pos = sources.indexOf(k);
         const wrap = el("div", "ed-chip");
-        const b = choose(wrap, titles[k], pos >= 0, () => {
+        const b = choose(wrap, label(book, k), pos >= 0, () => {
           if (pos >= 0) sources = sources.filter((v) => v !== k);
           else sources = [...sources, k];
+          if (editions) {
+            book = project(original, scope, sources);
+            availableTexts = available(book);
+          }
           refresh();
         });
         b.dataset.edFocus = k;
@@ -918,13 +1205,14 @@
             },
             "ed-move"
           );
-          move.title = "Move " + titles[k] + " earlier";
+          move.title = "Move " + label(book, k) + " earlier";
           move.setAttribute("aria-label", move.title);
           move.dataset.edFocus = "move-" + k;
           wrap.append(move);
         }
         tg.append(wrap);
       }
+      if (editions) editionControls();
       if (sources.length > 1) {
         const lg = group("Layout");
         for (const [k, text] of Object.entries(layouts)) {
@@ -976,7 +1264,7 @@
       save.setAttribute("aria-label", "Download");
       out.append(sel, save);
       function remember() {
-        config.remember?.({ ...prefs, sources });
+        if (!booting) config.remember?.({ ...prefs, sources });
       }
       remember();
       const activeFlags = sources.includes("greek") ? { ...flags } : { notes: !!flags.notes };
@@ -989,16 +1277,69 @@
         .filter(Boolean)
         .join("   ·   ");
       render(doc, view, config.decorate);
-      config.changed?.(sources, scope, prefs);
+      if (!booting) config.changed?.(sources, scope, prefs, book);
       if (focus)
         Array.from(controls.querySelectorAll("[data-ed-focus]"))
           .find((b) => b.dataset.edFocus === focus)
           ?.focus({ preventScroll: true });
     }
-    refresh();
-    if (config.startWhole && config.whole) changeScope("work");
+    function start() {
+      if (disposed) return;
+      booting = false;
+      busy(false);
+      refresh();
+      if (config.startWhole && config.whole) changeScope("work");
+    }
+    if (global.AegeanEnglish && (config.englishWork || config.englishPath)) {
+      refresh();
+      controls.inert = true;
+      global.AegeanEnglish.open(config)
+        .then(async (result) => {
+          if (disposed) return;
+          editions = result;
+          if (!editions) return start();
+          book = project(original, scope, []);
+          availableTexts = available(book);
+          const requested = editions.choices.find((c) => c.id === config.englishEdition);
+          const prior = Array.isArray(prefs.sources) ? prefs.sources : sources;
+          let desired = prior;
+          if (requested && !prior.includes(requested.key)) {
+            const first = prior.find((k) => editions.choices.some((c) => c.key === k));
+            desired = first ? prior.map((k) => (k === first ? requested.key : k)) : [...prior, requested.key];
+          }
+          if (
+            config.startWhole &&
+            desired.some((k) => editions.choices.some((c) => c.key === k && c.wholeOnly))
+          ) {
+            const controller = new AbortController();
+            job = controller;
+            for (const c of editions.choices.filter((c) => desired.includes(c.key)))
+              await editions.load(c.key, controller.signal);
+            if (disposed) return;
+            wholeSelection = desired;
+            job = null;
+            return start();
+          }
+          desired = desired.filter((k) => !editions.choices.some((c) => c.key === k && c.wholeOnly));
+          if (desired.some((k) => editions.choices.some((c) => c.key === k && k !== "human"))) {
+            booting = false;
+            return selectTexts(desired, () => {
+              if (config.startWhole && config.whole) changeScope("work");
+            });
+          }
+          sources = resolveSources(desired);
+          start();
+        })
+        .catch(() => {
+          if (!disposed) {
+            start();
+            status.textContent = "Additional English editions could not be loaded. Reload to retry.";
+          }
+        });
+    } else start();
     return {
       destroy() {
+        disposed = true;
         stop();
         host.replaceChildren();
       },
@@ -1039,7 +1380,73 @@
     link.href = prefix + "assets/owl.png";
     document.head.append(link);
   }
+  const english = window.AegeanEnglish;
+  const directory = document.querySelector("#dir-filter-input");
   const firstLink = document.querySelector("#contents + ol > li > a");
+  const englishPath = root || firstLink ? new URL(".", location.href).pathname : "";
+  const requested = englishPath || directory ? new URLSearchParams(location.search).get("english") : null;
+  if (directory && /\/works\/(index\.html)?$/.test(location.pathname)) {
+    english
+      .catalog()
+      .then((catalog) => {
+        const byPath = new Map(Object.values(catalog.works).map((w) => [w.path, w]));
+        const rows = [];
+        for (const tr of document.querySelectorAll("[data-filter-row]")) {
+          const link = tr.querySelector("strong")?.closest("a");
+          if (!link) continue;
+          const path = new URL(".", link.href).pathname.split("/").slice(-3, -1).join("/");
+          const entry = byPath.get(path);
+          const ids = entry ? english.keys(entry) : [];
+          const badge = tr.querySelector(".badge-human");
+          if (ids.length && badge) {
+            badge.textContent = ids.length + " English editions";
+            badge.title = ids.map((k) => catalog.editions[k].title).join(" · ");
+            tr.dataset.search += " " + ids.map((k) => english.description(catalog.editions[k])).join(" ");
+            delete tr._foldedSearch;
+          }
+          rows.push({ tr, link, ids });
+        }
+        const filter = document.createElement("select");
+        filter.className = "ed-version";
+        filter.setAttribute("aria-label", "Filter by English edition");
+        directory.placeholder = "Filter by author, translator, title or ID…";
+        filter.add(new Option("All works", ""));
+        filter.add(
+          new Option(
+            "Multiple English editions (" + rows.filter((r) => r.ids.length > 1).length + ")",
+            "multiple"
+          )
+        );
+        const versions = document.createElement("optgroup");
+        versions.label = "Compare with this edition";
+        filter.append(versions);
+        for (const [k, v] of Object.entries(catalog.editions)) {
+          const n = rows.filter((r) => r.ids.includes(k)).length;
+          if (n) versions.append(new Option(english.description(v) + " (" + n + ")", k));
+        }
+        function apply() {
+          const key = filter.value;
+          for (const { tr, ids, link } of rows) {
+            tr.hidden = !!key && (key === "multiple" ? ids.length < 2 : !ids.includes(key));
+            if (ids.length)
+              link.search = key && key !== "multiple" && ids.includes(key) ? "?english=" + key : "";
+          }
+          const url = new URL(location.href);
+          if (key) url.searchParams.set("english", key);
+          else url.searchParams.delete("english");
+          history.replaceState(history.state, "", url);
+        }
+        if (requested && Array.from(filter.options).some((o) => o.value === requested))
+          filter.value = requested;
+        filter.onchange = apply;
+        directory.after(filter);
+        apply();
+        directory.dispatchEvent(new Event("input"));
+      })
+      .catch(() => {
+        directory.title = "Additional English editions unavailable. Reload to retry.";
+      });
+  }
   if (firstLink && !root && document.querySelector(".infobox")) {
     const start = document.querySelector(".wiki-article-grid .btn-accent");
     if (start) {
@@ -1048,6 +1455,38 @@
       link.textContent = "Read or download whole work";
       link.className = "btn ed-whole-link";
       start.after(link);
+      english
+        .catalog()
+        .then((data) => {
+          const work = data.works[english.find(data, englishPath)];
+          if (!work) return;
+          const ids = english.keys(work);
+          const picker = document.createElement("select");
+          picker.className = "ed-version";
+          picker.setAttribute("aria-label", "English translation");
+          for (const id of ids) {
+            const meta = data.editions[id];
+            picker.add(new Option(english.description(meta) + (meta.wholeOnly ? " · Whole work" : ""), id));
+          }
+          if (requested && ids.includes(requested)) picker.value = requested;
+          const box = document.createElement("label");
+          box.className = "ed-work-versions";
+          box.append(ids.length + " English editions ", picker);
+          link.parentElement.after(box);
+          function choose() {
+            const id = picker.value;
+            const param = "?english=" + id;
+            link.search = param + "&scope=work";
+            start.search = param + (data.editions[id].wholeOnly ? "&scope=work" : "");
+            for (const child of document.querySelectorAll("#contents + ol > li > a"))
+              child.search = data.editions[id].wholeOnly ? "" : param;
+          }
+          picker.onchange = choose;
+          choose();
+        })
+        .catch(() => {
+          link.title = "Additional English editions unavailable. Reload to retry.";
+        });
     }
   }
   function readRows(sheet) {
@@ -1225,6 +1664,8 @@
     api.mount(host, {
       book,
       whole,
+      englishPath,
+      englishEdition: requested,
       initial,
       decorate,
       startWhole: new URLSearchParams(location.search).get("scope") === "work",
@@ -1232,6 +1673,21 @@
         try {
           sessionStorage.setItem(key, JSON.stringify(value));
         } catch {}
+      },
+      changed(sources, scope, prefs, current) {
+        if (!current.witnesses) return;
+        const humans = sources.filter((k) => current.witnesses[k]);
+        const selected = humans[0];
+        const badge = document.querySelector("h1 + .badge-row .badge-human");
+        if (badge) {
+          badge.hidden = !humans.length;
+          badge.textContent = "Human · " + humans.map((k) => current.labels[k]).join(" + ");
+          badge.title = humans.map((k) => current.witnesses[k].title).join(" · ");
+        }
+        const url = new URL(location.href);
+        if (selected && selected !== "human") url.searchParams.set("english", selected);
+        else url.searchParams.delete("english");
+        history.replaceState(history.state, "", url);
       },
       onScope(scope) {
         const full = scope === "work";
