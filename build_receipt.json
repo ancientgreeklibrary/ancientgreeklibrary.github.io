@@ -640,9 +640,9 @@
   "category_pages": 110,
   "search_index_entries": 6545,
   "html_pages": 53292,
-  "total_files": 54233,
-  "total_bytes": 2238110412,
-  "total_mib": 2134.43,
+  "total_files": 60757,
+  "total_bytes": 2617112365,
+  "total_mib": 2495.87,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -650,11 +650,11 @@
   "checksums_manifest": "checksums.json",
   "org_shards": {
     "hub": {
-      "files": 839,
-      "bytes": 51549688,
-      "mib": 49.16,
-      "largest_file": "works/index.html",
-      "largest_file_kib": 2166.6,
+      "files": 7363,
+      "bytes": 430551641,
+      "mib": 410.61,
+      "largest_file": "agl/v1/objects/fb/fb8709ebefc7157749f7b94e05d98f5dc6dbb0707b5dd89e9ad4cef987a0c040.json.gz",
+      "largest_file_kib": 3721.1,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
@@ -866,5 +866,15 @@
     "papyrus_translation_excerpts": 1,
     "greek_scope": "Rhetorius, seven planets and three fragments. Proclus, Platonic Theology I.1–2.",
     "english_scope": "Thomas Taylor on Proclus and Mark Depauw on P.Oxy. I 34 verso (excerpt)."
+  },
+  "agl": {
+    "schema": 1,
+    "release": "76a840efc191b6d055174e1563c108a64ca87cdc16adeef11a47dee9b0565418",
+    "size": 4510466,
+    "entries": 4493,
+    "passages": 2070066,
+    "translations": 2045,
+    "primary_human_rows": 157522,
+    "ai_rows": 65300
   }
 }
