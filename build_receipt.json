@@ -6,7 +6,7 @@
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2026-12-28T23:41:29Z",
+  "generated_at_utc": "2027-01-02T02:14:56Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -26,29 +26,29 @@
       "bytes": 230301696
     },
     "human_translations_db": {
-      "sha256": "1de155abe9cb6a902009cce192b381a297806029165cfef32fdcb985ff7d9b37",
-      "bytes": 100757504
+      "bytes": 101384192,
+      "sha256": "3549f99164fcbb6d631b624026b460364bd1e89d95f964f8ab31edd7d79e8aad"
     }
   },
   "works_count": 4492,
   "all_literary_and_biblical_editions": 4492,
   "html_editions": 4492,
-  "html_human_only": 1219,
+  "html_human_only": 1228,
   "html_ai_only": 36,
   "html_both": 66,
-  "html_neither": 3171,
-  "translated_works_count": 1321,
+  "html_neither": 3162,
+  "translated_works_count": 1330,
   "compressed_greek_only_editions": 0,
-  "greek_only_editions": 3171,
-  "greek_only_works_count": 3171,
+  "greek_only_editions": 3162,
+  "greek_only_works_count": 3162,
   "same_passage_overlap_works": 66,
   "same_passage_overlap_blocks": 16997,
   "both_semantics_note": "html_both counts editions where both human and AI translations appear somewhere in the work; same_passage_overlap_works and same_passage_overlap_blocks count overlap on identical references.",
   "sections_count": 48165,
   "passages_rendered": 2061897,
-  "human_passages_rendered": 152207,
+  "human_passages_rendered": 152449,
   "ai_passages_rendered": 62300,
-  "greek_only_passages": 1531332,
+  "greek_only_passages": 1531089,
   "papyri": {
     "total": 8169,
     "hgv": 5315,
@@ -640,9 +640,9 @@
   "category_pages": 110,
   "search_index_entries": 6545,
   "html_pages": 53292,
-  "total_files": 60757,
-  "total_bytes": 2617112365,
-  "total_mib": 2495.87,
+  "total_files": 60767,
+  "total_bytes": 2618648690,
+  "total_mib": 2497.34,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -650,25 +650,25 @@
   "checksums_manifest": "checksums.json",
   "org_shards": {
     "hub": {
-      "files": 7363,
-      "bytes": 430551641,
-      "mib": 410.61,
+      "files": 7373,
+      "bytes": 431565417,
+      "mib": 411.57,
       "largest_file": "agl/v1/objects/fb/fb8709ebefc7157749f7b94e05d98f5dc6dbb0707b5dd89e9ad4cef987a0c040.json.gz",
       "largest_file_kib": 3721.1,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
       "files": 9867,
-      "bytes": 394138580,
-      "mib": 375.88,
+      "bytes": 394367264,
+      "mib": 376.1,
       "largest_file": "classical/dclp-varia-1/part-2.html",
       "largest_file_kib": 1776.8,
       "within_github_pages_1gb_limit": true
     },
     "imperial": {
       "files": 12180,
-      "bytes": 450885751,
-      "mib": 430.0,
+      "bytes": 451144322,
+      "mib": 430.24,
       "largest_file": "imperial/tlg0732-tlg005/part-2.html",
       "largest_file_kib": 1424.9,
       "within_github_pages_1gb_limit": true
@@ -699,8 +699,8 @@
     },
     "byzantine": {
       "files": 6191,
-      "bytes": 275538756,
-      "mib": 262.77,
+      "bytes": 275574050,
+      "mib": 262.81,
       "largest_file": "byzantine/tlg4040-tlg001/part-1.html",
       "largest_file_kib": 2717.6,
       "within_github_pages_1gb_limit": true
@@ -869,12 +869,23 @@
   },
   "agl": {
     "schema": 1,
-    "release": "76a840efc191b6d055174e1563c108a64ca87cdc16adeef11a47dee9b0565418",
-    "size": 4510466,
+    "release": "8efa286291107259fbde0085e96e92429e9bc767937c3b1224ece90c4dc9886f",
+    "size": 4514143,
     "entries": 4493,
     "passages": 2070066,
-    "translations": 2045,
-    "primary_human_rows": 157522,
+    "translations": 2054,
+    "primary_human_rows": 157764,
     "ai_rows": 65300
+  },
+  "wave15": {
+    "baseline_manifest_sha256": "ae1030bac50a97dc444489ecd811859cd0a6f5e1d31a766fea08fc628ceef8aa",
+    "previous_feed": "76a840efc191b6d055174e1563c108a64ca87cdc16adeef11a47dee9b0565418",
+    "generator_git_rev": "844e0d7c58a4691f34a29a52c1bbe614e46bbdac",
+    "pyaegean_version": "0.86.0",
+    "method": "Incremental publication of nine existing editions. All original Greek rows, sections and anchors retained.",
+    "english_editions": 9,
+    "english_passages": 242,
+    "english_words": 82967,
+    "scope": "Jones, Fairbanks and Edmonds, 1931 first editions. Regimen 4.89 has no English. Dionysius Chalcus includes only matching verse, with a partial fifth fragment."
   }
 }
