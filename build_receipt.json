@@ -6,7 +6,7 @@
   "profile": "complete",
   "layout": "org-shards",
   "include_greek_corpus": true,
-  "generated_at_utc": "2027-01-02T02:14:56Z",
+  "generated_at_utc": "2027-01-02T04:07:30Z",
   "output_dir": "ancientgreeklibrary-stage",
   "input_digests": {
     "commentaries_db": {
@@ -26,29 +26,29 @@
       "bytes": 230301696
     },
     "human_translations_db": {
-      "bytes": 101384192,
-      "sha256": "3549f99164fcbb6d631b624026b460364bd1e89d95f964f8ab31edd7d79e8aad"
+      "bytes": 101429248,
+      "sha256": "a78a699891521f371b719ca5978a0f1b7e2d004a6e3d1d05b9cfefc60cb442cd"
     }
   },
   "works_count": 4492,
   "all_literary_and_biblical_editions": 4492,
   "html_editions": 4492,
-  "html_human_only": 1228,
+  "html_human_only": 1240,
   "html_ai_only": 36,
   "html_both": 66,
-  "html_neither": 3162,
-  "translated_works_count": 1330,
+  "html_neither": 3150,
+  "translated_works_count": 1342,
   "compressed_greek_only_editions": 0,
-  "greek_only_editions": 3162,
-  "greek_only_works_count": 3162,
+  "greek_only_editions": 3150,
+  "greek_only_works_count": 3150,
   "same_passage_overlap_works": 66,
   "same_passage_overlap_blocks": 16997,
   "both_semantics_note": "html_both counts editions where both human and AI translations appear somewhere in the work; same_passage_overlap_works and same_passage_overlap_blocks count overlap on identical references.",
   "sections_count": 48165,
   "passages_rendered": 2061897,
-  "human_passages_rendered": 152449,
+  "human_passages_rendered": 152661,
   "ai_passages_rendered": 62300,
-  "greek_only_passages": 1531089,
+  "greek_only_passages": 1530643,
   "papyri": {
     "total": 8169,
     "hgv": 5315,
@@ -640,9 +640,9 @@
   "category_pages": 110,
   "search_index_entries": 6545,
   "html_pages": 53292,
-  "total_files": 60767,
-  "total_bytes": 2618648690,
-  "total_mib": 2497.34,
+  "total_files": 60780,
+  "total_bytes": 2619604102,
+  "total_mib": 2498.25,
   "largest_file": "bible/pseudepigrapha/sibor.html",
   "largest_file_kib": 4549.3,
   "within_github_pages_1gb_limit": true,
@@ -650,25 +650,25 @@
   "checksums_manifest": "checksums.json",
   "org_shards": {
     "hub": {
-      "files": 7373,
-      "bytes": 431565417,
-      "mib": 411.57,
+      "files": 7386,
+      "bytes": 432424341,
+      "mib": 412.39,
       "largest_file": "agl/v1/objects/fb/fb8709ebefc7157749f7b94e05d98f5dc6dbb0707b5dd89e9ad4cef987a0c040.json.gz",
       "largest_file_kib": 3721.1,
       "within_github_pages_1gb_limit": true
     },
     "classical": {
       "files": 9867,
-      "bytes": 394367264,
-      "mib": 376.1,
+      "bytes": 394462248,
+      "mib": 376.19,
       "largest_file": "classical/dclp-varia-1/part-2.html",
       "largest_file_kib": 1776.8,
       "within_github_pages_1gb_limit": true
     },
     "imperial": {
       "files": 12180,
-      "bytes": 451144322,
-      "mib": 430.24,
+      "bytes": 451145826,
+      "mib": 430.25,
       "largest_file": "imperial/tlg0732-tlg005/part-2.html",
       "largest_file_kib": 1424.9,
       "within_github_pages_1gb_limit": true
@@ -869,12 +869,12 @@
   },
   "agl": {
     "schema": 1,
-    "release": "8efa286291107259fbde0085e96e92429e9bc767937c3b1224ece90c4dc9886f",
-    "size": 4514143,
+    "release": "dff60dfe83d97712d069a1a4350d21d2576fbb885e51fe13361bdfb3e34ebb64",
+    "size": 4519287,
     "entries": 4493,
     "passages": 2070066,
-    "translations": 2054,
-    "primary_human_rows": 157764,
+    "translations": 2066,
+    "primary_human_rows": 157976,
     "ai_rows": 65300
   },
   "wave15": {
@@ -887,5 +887,16 @@
     "english_passages": 242,
     "english_words": 82967,
     "scope": "Jones, Fairbanks and Edmonds, 1931 first editions. Regimen 4.89 has no English. Dionysius Chalcus includes only matching verse, with a partial fifth fragment."
+  },
+  "wave16": {
+    "baseline_manifest_sha256": "192b224c4ee96b3645470c723944262a5d43e5da6f739b99bca1f21220a958c9",
+    "previous_feed": "8efa286291107259fbde0085e96e92429e9bc767937c3b1224ece90c4dc9886f",
+    "generator_git_rev": "eabc3adb674d85afbedd69761fce08868a3a5ba5",
+    "pyaegean_version": "0.86.0",
+    "method": "Incremental publication of twelve existing editions. All original Greek rows, sections and anchors retained.",
+    "english_editions": 12,
+    "english_passages": 212,
+    "english_words": 4776,
+    "scope": "Selected quotations only from J. M. Edmonds, Elegy and Iambus I and II, 1931 first editions. Unmatched passages remain in Greek."
   }
 }
